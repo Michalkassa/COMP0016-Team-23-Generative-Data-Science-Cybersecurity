@@ -39,7 +39,7 @@ Avanade is a global professional services company providing IT consulting and se
 |--------------|-----------|-------|--------------|---------|
 | Eli Kling | Enterprise AI Capability Lead | eli.kling@avanade.com |  +44 (0) 777 540 67 56 | [Book with Me][eli-booking] |
 
-[eli-booking]: https://bookings.cloud.microsoft/bookwithme/user/721c092fe633478aa550296a6853b367%40avanade.com
+[eli-booking]: https://bookings.cloud.microsoft/bookwithme/user/721c092fe633478aa550296a6853b367%40avanade.com?ismsaljsauthenabled=true&anonymous
 
 ### Communication and Meetings
 
