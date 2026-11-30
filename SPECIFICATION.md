@@ -200,6 +200,7 @@ The system is an internal proof of concept for technical staff. It is not intend
 > Any existing codebase, APIs, databases or platforms the project must work with, and whether or when the team will get access to them.
 
 - **Client brief and research wiki:** [elikling/ucl-cybersecurity-ml](https://github.com/elikling/ucl-cybersecurity-ml), provided by Avanade. The team has access.
+- **Client research notebook (NotebookLM):** [shared notebook](https://notebook.google.com/notebook/a3c905fb-4967-4335-adbe-fb28404603cf) with research notes and sources, provided by Eli Kling (Avanade).
 - **Dataset:** the anonymised Wendover web-server logs (see [Data](#data)), already supplied.
 - **Azure (Azure OpenAI and hosting):** LLM provider for D2, and hosting platform if the stretch deployment (S8) goes ahead. Environment variables are set up (`.env.example`); subscription access and funding are still to be confirmed with Avanade.
 - **Tabular Foundation Models:** TabPFN, TabICL and TabDPT / Mitra, used through their published Python packages and weights.
