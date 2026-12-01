@@ -1,52 +1,84 @@
-name: Enhancement
-description: Suggest a new feature or an improvement
-title: "[Enhancement]: "
+name: Idea / new task proposal
+description: Suggest something that isn't on the timeline yet
+title: "[Idea]: "
 labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
       value: |
-        Describe the feature or improvement you'd like to see.
-
-  - type: textarea
-    id: description
-    attributes:
-      label: Description
-      description: What problem does this solve, or what is missing?
-      placeholder: Users cannot see the average grade for each module...
-    validations:
-      required: true
-
-  - type: textarea
-    id: solution
-    attributes:
-      label: Proposed solution
-      description: How should it work? Mention classes, endpoints or UI changes if you know them.
-      placeholder: Add a method to Module that computes the average of its grades and expose it via the REST API...
-    validations:
-      required: true
-
-  - type: textarea
-    id: acceptance
-    attributes:
-      label: Acceptance criteria
-      description: How will we know this is done?
-      placeholder: |
-        - [ ] Average is computed correctly for modules with grades
-        - [ ] NoGradeAvailableException is thrown when a module has no grades
-        - [ ] Endpoint returns the average as JSON
-    validations:
-      required: true
+        Anyone can suggest ideas. Once it's agreed, it becomes a Task issue with a deadline and a checkpoint.
 
   - type: dropdown
     id: area
     attributes:
       label: Area
       options:
-        - Backend
-        - Frontend
-        - Build / CI
-        - Documentation
+        - "D1 Models benchmark"
+        - "D2 Meta-Statistician"
+        - "D3 Report"
+        - "D4 Executive pitch"
+        - "Repo / CI / docs"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: requirements
+    attributes:
+      label: Spec link
+      description: Which requirement(s) would this help with?
+      multiple: true
+      options:
+        - "R1.1 Dataset, task, data quality and leakage (DAG)"
+        - "R1.2 Parse logs and build features"
+        - "R1.3 Train / validation / test split"
+        - "R1.4 Threshold at false-alert budget"
+        - "R1.5 Train XGBoost and the three TFMs"
+        - "R1.6 Accuracy and recall at the budget"
+        - "R1.7 Confidence intervals, calibration, feature importance"
+        - "R1.8 Reproducible benchmark"
+        - "R1.9 Compute cost per model"
+        - "R2.1 Five agent roles"
+        - "R2.2 Real tools and one shared experiment record"
+        - "R2.3 Statistical checks (DAG, FDR)"
+        - "R2.4 Human in the loop, approvals logged"
+        - "R2.5 Chat interface"
+        - "R2.6 Ground-truth tasks"
+        - "R2.7 Qualitative evaluation protocol"
+        - "R2.8 Performance insights (time, tokens)"
+        - "R3.1 Literature review"
+        - "R3.2 Cybersecurity analytics review"
+        - "R3.3 Dataset description"
+        - "R3.4 Benchmark results"
+        - "R3.5 Meta-Statistician results"
+        - "R3.6 Discussion"
+        - "R3.7 Limitations and recommendations"
+        - "R4.1 Business review of findings"
+        - "R4.2 Accelerator pitch"
+        - "R4.3 Benefits and limitations"
+        - "R4.4 Reusable components and service offering"
+        - "R4.5 Costs, risks, recommendation"
+        - "S1–S8 Stretch requirement (say which below)"
+        - "None (admin, repo, meetings)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea
+      description: What would you add or change, and why?
+      placeholder: Add a robust z-score detector on request rate as an extra baseline, so we can show whether a simple rule already catches most attacks.
+    validations:
+      required: true
+
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: How would we know it's finished?
+      placeholder: |
+        - [ ] Detector runs on the same features and splits as XGBoost
+        - [ ] Results added to the benchmark table
     validations:
       required: true
 
@@ -54,13 +86,4 @@ body:
     id: alternatives
     attributes:
       label: Alternatives considered
-      description: Any other approaches you thought about?
-
-  - type: checkboxes
-    id: tdd
-    attributes:
-      label: Development checklist
-      options:
-        - label: I will write tests before the implementation (TDD)
-          required: true
-        - label: I will keep commits under 50 lines
+      description: Other ways to do it.

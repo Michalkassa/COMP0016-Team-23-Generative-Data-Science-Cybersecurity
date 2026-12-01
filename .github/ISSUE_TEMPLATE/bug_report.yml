@@ -1,19 +1,27 @@
 name: Bug report
-description: Report something that isn't working as intended
+description: Something in the code, data pipeline or CI isn't working as intended
 title: "[Bug]: "
 labels: ["bug"]
 body:
-  - type: markdown
+  - type: dropdown
+    id: area
     attributes:
-      value: |
-        Please fill in as much detail as you can
+      label: Area
+      options:
+        - "D1 Models benchmark"
+        - "D2 Meta-Statistician"
+        - "D3 Report"
+        - "D4 Executive pitch"
+        - "Repo / CI / docs"
+    validations:
+      required: true
 
   - type: textarea
     id: description
     attributes:
       label: Description
-      description: A clear and concise description of the bug.
-      placeholder: When I add a grade for a student, the average is not updated...
+      description: What's wrong?
+      placeholder: The feature table has duplicate rows for some ip_id / window pairs.
     validations:
       required: true
 
@@ -21,41 +29,17 @@ body:
     id: steps
     attributes:
       label: Steps to reproduce
-      description: How would we make this bug happen?
       placeholder: |
-        1. Run the backend with mvn spring-boot:run
-        2. Go to http://localhost:5173/grades
-        3. Click "Add grade"
-        4. See error
+        1. uv run pytest tests/test_features.py
+        2. ...
     validations:
       required: true
 
   - type: textarea
     id: expected
     attributes:
-      label: Expected behaviour
-      description: What did you expect to happen?
-    validations:
-      required: true
-
-  - type: textarea
-    id: actual
-    attributes:
-      label: Actual behaviour
-      description: What actually happened? Include error messages or screenshots.
-    validations:
-      required: true
-
-  - type: dropdown
-    id: area
-    attributes:
-      label: Area
-      description: Which part of the project is affected?
-      options:
-        - Backend
-        - Frontend
-        - Build / CI
-        - Documentation
+      label: Expected vs actual
+      description: What should happen, and what happens instead?
     validations:
       required: true
 
@@ -63,12 +47,12 @@ body:
     id: environment
     attributes:
       label: Environment
-      description: OS, JDK and Node versions
-      placeholder: macOS 26, JDK 17.0.21, Node 25.9.0
+      description: OS, Python version, branch or commit
+      placeholder: macOS 26, Python 3.11, main @ abc1234
 
   - type: textarea
     id: logs
     attributes:
       label: Logs
-      description: Paste any relevant terminal output.
+      description: Paste any relevant terminal output. Never paste raw log rows from the dataset or secrets.
       render: shell
