@@ -104,69 +104,71 @@ A runnable build is demoed to the client every two weeks (git tag `build-YYYY-MM
 
 > List the requirements (must have, should have) that you will be working on and that should be met to make the project a success.
 
+Change ⬜ to ✅ when a requirement is done.
+
 ### D1: Tabular Foundation Model Benchmark
 
-| ID | Requirement | Priority |
-|----|-------------|----------|
-| R1.1 | Fix one dataset and one detection task, and check data quality and leakage with a simple Causal Directed Graph (DAG) | Must |
-| R1.2 | Parse the raw web-server logs and build clearly named features per visitor (`ip_id`) and time window | Must |
-| R1.3 | Split the data into training, validation and test sets (time-based where possible), fixed before any model sees the test set | Must |
-| R1.4 | Set the decision threshold on validation data at an agreed false-alert budget | Must |
-| R1.5 | Train and configure XGBoost and the three TFMs under the same features, splits and a fixed compute budget | Must |
-| R1.6 | Report detection accuracy and recall at the fixed false-alert budget for every model | Must |
-| R1.7 | Report confidence intervals, calibration and feature importance for every model | Must |
-| R1.8 | Make the benchmark reproducible from the repository (pinned dependencies, fixed seeds, one documented run command) | Should |
-| R1.9 | Record compute cost (run time and hardware) per model | Should |
+| Done | ID | Requirement | Priority |
+|------|----|-------------|----------|
+| ⬜ | R1.1 | Fix one dataset and one detection task, and check data quality and leakage with a simple Causal Directed Graph (DAG) | Must |
+| ⬜ | R1.2 | Parse the raw web-server logs and build clearly named features per visitor (`ip_id`) and time window | Must |
+| ⬜ | R1.3 | Split the data into training, validation and test sets (time-based where possible), fixed before any model sees the test set | Must |
+| ⬜ | R1.4 | Set the decision threshold on validation data at an agreed false-alert budget | Must |
+| ⬜ | R1.5 | Train and configure XGBoost and the three TFMs under the same features, splits and a fixed compute budget | Must |
+| ⬜ | R1.6 | Report detection accuracy and recall at the fixed false-alert budget for every model | Must |
+| ⬜ | R1.7 | Report confidence intervals, calibration and feature importance for every model | Must |
+| ⬜ | R1.8 | Make the benchmark reproducible from the repository (pinned dependencies, fixed seeds, one documented run command) | Should |
+| ⬜ | R1.9 | Record compute cost (run time and hardware) per model | Should |
 
 ### D2: Meta-Statistician Agent Team
 
-| ID | Requirement | Priority |
-|----|-------------|----------|
-| R2.1 | Implement five roles: Coordinator, Data Analyst, Experimenter, Reviewer and Interpreter | Must |
-| R2.2 | Agents run real analysis tools (not just text generation) and share one experiment record | Must |
-| R2.3 | Check that modelling choices are statistically justified, using Causal Directed Graphs and False Discovery Rate control | Must |
-| R2.4 | Keep a human in the loop: the modeller approves changes, and approvals are logged | Must |
-| R2.5 | Provide a chat interface through which the modeller works with the team | Must |
-| R2.6 | Test the team on a small set of ground-truth tasks | Must |
-| R2.7 | Assess effectiveness qualitatively with a fixed, structured protocol, and report concrete episodes | Must |
-| R2.8 | Report performance insights: task completion time, response time and token usage | Must |
+| Done | ID | Requirement | Priority |
+|------|----|-------------|----------|
+| ⬜ | R2.1 | Implement five roles: Coordinator, Data Analyst, Experimenter, Reviewer and Interpreter | Must |
+| ⬜ | R2.2 | Agents run real analysis tools (not just text generation) and share one experiment record | Must |
+| ⬜ | R2.3 | Check that modelling choices are statistically justified, using Causal Directed Graphs and False Discovery Rate control | Must |
+| ⬜ | R2.4 | Keep a human in the loop: the modeller approves changes, and approvals are logged | Must |
+| ⬜ | R2.5 | Provide a chat interface through which the modeller works with the team | Must |
+| ⬜ | R2.6 | Test the team on a small set of ground-truth tasks | Must |
+| ⬜ | R2.7 | Assess effectiveness qualitatively with a fixed, structured protocol, and report concrete episodes | Must |
+| ⬜ | R2.8 | Report performance insights: task completion time, response time and token usage | Must |
 
 ### D3: Generative Data Science Report
 
-| ID | Requirement | Priority |
-|----|-------------|----------|
-| R3.1 | Literature and evidence review of generative data science approaches compared with established methods | Must |
-| R3.2 | Review of current cybersecurity analytics approaches | Must |
-| R3.3 | Description of the datasets used, including label limitations | Must |
-| R3.4 | Benchmark results for the TFMs (from D1) | Must |
-| R3.5 | Results from tests with the Meta-Statistician (from D2) | Must |
-| R3.6 | Discussion of where the new technology adds value in cybersecurity anomaly detection and where classical approaches remain the better choice | Must |
-| R3.7 | Limitations of the results and recommendations for Avanade | Must |
+| Done | ID | Requirement | Priority |
+|------|----|-------------|----------|
+| ⬜ | R3.1 | Literature and evidence review of generative data science approaches compared with established methods | Must |
+| ⬜ | R3.2 | Review of current cybersecurity analytics approaches | Must |
+| ⬜ | R3.3 | Description of the datasets used, including label limitations | Must |
+| ⬜ | R3.4 | Benchmark results for the TFMs (from D1) | Must |
+| ⬜ | R3.5 | Results from tests with the Meta-Statistician (from D2) | Must |
+| ⬜ | R3.6 | Discussion of where the new technology adds value in cybersecurity anomaly detection and where classical approaches remain the better choice | Must |
+| ⬜ | R3.7 | Limitations of the results and recommendations for Avanade | Must |
 
 ### D4: Executive Pitch for a Proposed Accelerator
 
-| ID | Requirement | Priority |
-|----|-------------|----------|
-| R4.1 | A shorter review of the findings aimed at business stakeholders | Must |
-| R4.2 | A short pitch proposing an accelerator package with a defined value proposition | Must |
-| R4.3 | Evidence of benefits and limitations for modellers and analysts | Must |
-| R4.4 | Proposed reusable components and service offering | Must |
-| R4.5 | Costs, risks and a recommendation to proceed, revise or stop | Must |
+| Done | ID | Requirement | Priority |
+|------|----|-------------|----------|
+| ⬜ | R4.1 | A shorter review of the findings aimed at business stakeholders | Must |
+| ⬜ | R4.2 | A short pitch proposing an accelerator package with a defined value proposition | Must |
+| ⬜ | R4.3 | Evidence of benefits and limitations for modellers and analysts | Must |
+| ⬜ | R4.4 | Proposed reusable components and service offering | Must |
+| ⬜ | R4.5 | Costs, risks and a recommendation to proceed, revise or stop | Must |
 
 ## Stretch Requirements
 
 > Additional requirements if time permits.
 
-| ID | Stretch requirement |
-|----|---------------------|
-| S1 | Add further baselines to the benchmark: logistic regression, random forest, and unsupervised detectors (Isolation Forest, Local Outlier Factor, robust z-score / EWMA on request rate) |
-| S2 | Compare point-anomaly detection on single requests with collective anomaly detection on sliding windows per visitor |
-| S3 | Manually review a held-out set of traffic that the models flag but fail2ban did not, to look for attacks the rule-based labels miss |
-| S4 | Use the SSH brute-force labels as a separate mini-dataset |
-| S5 | Compare the agent-assisted workflow with a plain-script workflow on the same task, scored with an agreed rubric |
-| S6 | Run the agent team on Microsoft Fabric as well as Azure |
-| S7 | Repeat the benchmark on a second cybersecurity dataset to test whether the results generalise |
-| S8 | Deploy the agent team (D2) as a hosted service on Azure |
+| Done | ID | Stretch requirement |
+|------|----|---------------------|
+| ⬜ | S1 | Add further baselines to the benchmark: logistic regression, random forest, and unsupervised detectors (Isolation Forest, Local Outlier Factor, robust z-score / EWMA on request rate) |
+| ⬜ | S2 | Compare point-anomaly detection on single requests with collective anomaly detection on sliding windows per visitor |
+| ⬜ | S3 | Manually review a held-out set of traffic that the models flag but fail2ban did not, to look for attacks the rule-based labels miss |
+| ⬜ | S4 | Use the SSH brute-force labels as a separate mini-dataset |
+| ⬜ | S5 | Compare the agent-assisted workflow with a plain-script workflow on the same task, scored with an agreed rubric |
+| ⬜ | S6 | Run the agent team on Microsoft Fabric as well as Azure |
+| ⬜ | S7 | Repeat the benchmark on a second cybersecurity dataset to test whether the results generalise |
+| ⬜ | S8 | Deploy the agent team (D2) as a hosted service on Azure |
 
 ## Target Users and Stakeholders
 
