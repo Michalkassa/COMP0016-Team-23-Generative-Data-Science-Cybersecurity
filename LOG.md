@@ -9,6 +9,7 @@ Client roughly every two weeks, TA and supervisor weekly. Agreements are confirm
 | Date | Type | Attendees | Notes / decisions | Actions (owner) |
 |---|---|---|---|---|
 | 2026-10-27 | Client introduction | Michal Kassa, Victor Mauger, Yulin Ding, Zixi Wang, Akshat Rai | Introductions; initial ideas and requirements. Nothing agreed yet. | Draft proposal (all) |
+| 2026-11-19 | Client meeting | Michal Kassa, Victor Mauger, Yulin Ding, Akshat Rai | Presented our current plan and got some brief suggestions from the client. | - |
 
 ## Work packages
 
@@ -36,10 +37,24 @@ Compare 3+ options for every major decision.
 | Risk | Likelihood / impact | Mitigation | Owner | Status |
 |---|---|---|---|---|
 
-## Contributions (everyone, weekly)
+## Contributions
 
-| Week | Member | Did | Evidence |
+Update this table in the same PR as your work: whenever you open a pull request or edit a document, add a row here describing what you did.
+
+- **Date**: roughly when you did the work (YYYY-MM-DD). Usually today; for earlier work, use an approximate past date.
+- **Did**: 1–3 items starting with a verb (e.g. "Added…", "Wrote…", "Reviewed…"). Use `<br>` for line breaks.
+- **Evidence**: link the PR, commit, issue or document.
+- Non-code work counts too: research, meeting notes, reviews, video editing.
+
+
+| Date | Member | Did | Evidence |
 |---|---|---|---|
+| 2026-11-09 | Akshat Rai | Did the Project Vision section<br>Edited the video | Coursework 1 |
+| 2026-11-09 | Michal Kassa | Did the Example Benchmark Results section<br>Drafted the video script | Coursework 1 |
+| 2026-11-09 | Yulin Ding | Did the Example Interface for Agent Team section | Coursework 1 |
+| 2026-11-09 | Victor Mauger | Did the Domain Problem section | Coursework 1 |
+| 2026-11-09 | Zixi Wang | Did the Technical Requirements section | Coursework 1 |
+| 2026-12-02 | Yulin Ding | Proposed team workflow<br>Summarised TA notes<br>Split D2 Step 1 into tasks<br>Built D2 folder structure and templates<br>Researched model choice<br>Compared UCL GPU options | #14, #15, #17, #5, #6, #18 |
 
 ## AI use
 
