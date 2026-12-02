@@ -8,6 +8,7 @@ Benchmark a tabular foundation model (TabPFN) against standard detectors on secu
 
 **The project**
 - [Specification](SPECIFICATION.md): partner, scope, requirements, constraints, data, ethics, IP
+- [D2 timeline](D2-TIMELINE.md): Meta-Statistician phases, checkpoints and tasks
   - [Requirements](SPECIFICATION.md#detailed-requirements) · [Stretch](SPECIFICATION.md#stretch-requirements) · [Out of scope](SPECIFICATION.md#out-of-scope) · [Acceptance criteria](SPECIFICATION.md#acceptance-criteria)
 - [D1 Models benchmark](D1-Models-Benchmark/README.md): does TabPFN beat standard detectors?
   - [Dataset card](D1-Models-Benchmark/data/DATACARD-wendover.md)
@@ -31,7 +32,7 @@ Benchmark a tabular foundation model (TabPFN) against standard detectors on secu
 
 ## Timeline
 
-Every two weeks: runnable build demoed to the client. Monthly: progress video to the supervisor.
+Every two weeks: runnable build demoed to the client. Monthly: progress video to the supervisor. D2 phases and tasks: [D2-TIMELINE.md](D2-TIMELINE.md).
 
 | When | Do | Where | Graded |
 |---|---|---|---|
@@ -41,10 +42,10 @@ Every two weeks: runnable build demoed to the client. Monthly: progress video to
 | ✅ Nov | Client approves → requirements sealed (approval email logged) | [Decisions](LOG.md#decisions) | |
 | ✅**9 Nov 16:00** | Video presenting the agreed requirements due | [Video template](TEMPLATES.md#monthly-video) · [Deliverables](LOG.md#deliverables) | |
 | ✅Nov | Submit requirements & design | [Specification](SPECIFICATION.md) | **5%** |
-| Nov–Dec | Data + baselines + TabPFN + agent v1 → **Prototype 1** | [D1](D1-Models-Benchmark/README.md) · [D2](D2-Meta-Statistician/README.md) | |
+| Dec | Design decisions, then agent skeleton + Data Analyst on real data → **Prototype 1** | [D2 timeline](D2-TIMELINE.md) · [D2](D2-Meta-Statistician/README.md) | |
 | Jan, term 2 week 1 | Prototype 1 demoed to client | [Deliverables](LOG.md#deliverables) | |
 | 22 Jan | Elevator pitch | [Deliverables](LOG.md#deliverables) | **5%** |
-| Jan–Feb | Full benchmark, agent evaluation, Azure demo → **Prototype 2**; IP and GDPR update | [IP](SPECIFICATION.md#ip-and-licensing) · [GDPR](SPECIFICATION.md#ethical-approval-and-gdpr-compliance) | |
+| Jan–Feb | Agent experiments, Reviewer, Interpreter, ground-truth tasks; full benchmark, agent evaluation, Azure if time → **Prototype 2**; IP and GDPR update | [IP](SPECIFICATION.md#ip-and-licensing) · [GDPR](SPECIFICATION.md#ethical-approval-and-gdpr-compliance) | |
 | 12 Mar | Development stops; testing, deployment, hand-over materials | [Hand-over](SPECIFICATION.md#code-hosting-and-hand-over) | |
 | 16 Mar | Showcase | | |
 | 20 Mar | Website report finished; client hand-over | [Website report](TEMPLATES.md#website-report) | |

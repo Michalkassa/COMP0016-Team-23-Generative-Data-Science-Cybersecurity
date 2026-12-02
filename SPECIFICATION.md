@@ -4,12 +4,14 @@
 
 | Field | Value |
 |-------|-------|
-| Version number and date of this document | Version 0.2 18th of November 2026|
+| Version number and date of this document | Version 0.3 30th of November 2026 |
 | Team No. | 23 |
 | Working Project Title | Generative Data Science for Cybersecurity |
 | Project GitHub Repo URL | https://github.com/Michalkassa/COMP0016-Team-23-Generative-Data-Science-Cybersecurity |
-| Academic Supervisor Name | Graham Roberts |
+| Academic Supervisor Name | Dr Yun Fu |
+| Academic Supervisor Email | yun.fu@ucl.ac.uk |
 | TA Name | Wonduk Seo |
+| TA Email | wonduk.seo.26@ucl.ac.uk |
 
 ## Team
 
@@ -24,7 +26,7 @@
 
 | Name | Industry |
 |-------|-------|
-| Avenade | Cybersecurity Consulting |
+| Avanade | IT Consulting |
 
 
 ### Overview of Partner Organisation
@@ -33,9 +35,11 @@ Avanade is a global professional services company providing IT consulting and se
 
 ### Partner Contacts
 
-| Contact Name | Job Title | Email | Phone Number |
-|--------------|-----------|-------|--------------|
-| Eli Kling | Enterpise AI Capability Lead | eli.kling@avanade.com |  +44 (0) 777 540 67 56 |
+| Contact Name | Job Title | Email | Phone Number | Booking |
+|--------------|-----------|-------|--------------|---------|
+| Eli Kling | Enterprise AI Capability Lead | eli.kling@avanade.com |  +44 (0) 777 540 67 56 | [Book with Me][eli-booking] |
+
+[eli-booking]: https://bookings.cloud.microsoft/bookwithme/user/721c092fe633478aa550296a6853b367%40avanade.com?ismsaljsauthenabled=true&anonymous
 
 ### Communication and Meetings
 
@@ -100,69 +104,71 @@ A runnable build is demoed to the client every two weeks (git tag `build-YYYY-MM
 
 > List the requirements (must have, should have) that you will be working on and that should be met to make the project a success.
 
+Change ⬜ to ✅ when a requirement is done.
+
 ### D1: Tabular Foundation Model Benchmark
 
-| ID | Requirement | Priority |
-|----|-------------|----------|
-| R1.1 | Fix one dataset and one detection task, and check data quality and leakage with a simple Causal Directed Graph (DAG) | Must |
-| R1.2 | Parse the raw web-server logs and build clearly named features per visitor (`ip_id`) and time window | Must |
-| R1.3 | Split the data into training, validation and test sets (time-based where possible), fixed before any model sees the test set | Must |
-| R1.4 | Set the decision threshold on validation data at an agreed false-alert budget | Must |
-| R1.5 | Train and configure XGBoost and the three TFMs under the same features, splits and a fixed compute budget | Must |
-| R1.6 | Report detection accuracy, sensitivity and recall at the fixed false-alert budget for every model | Must |
-| R1.7 | Report confidence intervals, calibration and feature importance for every model | Must |
-| R1.8 | Make the benchmark reproducible from the repository (pinned dependencies, fixed seeds, one documented run command) | Should |
-| R1.9 | Record compute cost (run time and hardware) per model | Should |
+| Done | ID | Requirement | Priority |
+|------|----|-------------|----------|
+| ⬜ | R1.1 | Fix one dataset and one detection task, and check data quality and leakage with a simple Causal Directed Graph (DAG) | Must |
+| ⬜ | R1.2 | Parse the raw web-server logs and build clearly named features per visitor (`ip_id`) and time window | Must |
+| ⬜ | R1.3 | Split the data into training, validation and test sets (time-based where possible), fixed before any model sees the test set | Must |
+| ⬜ | R1.4 | Set the decision threshold on validation data at an agreed false-alert budget | Must |
+| ⬜ | R1.5 | Train and configure XGBoost and the three TFMs under the same features, splits and a fixed compute budget | Must |
+| ⬜ | R1.6 | Report detection accuracy and recall at the fixed false-alert budget for every model | Must |
+| ⬜ | R1.7 | Report confidence intervals, calibration and feature importance for every model | Must |
+| ⬜ | R1.8 | Make the benchmark reproducible from the repository (pinned dependencies, fixed seeds, one documented run command) | Should |
+| ⬜ | R1.9 | Record compute cost (run time and hardware) per model | Should |
 
 ### D2: Meta-Statistician Agent Team
 
-| ID | Requirement | Priority |
-|----|-------------|----------|
-| R2.1 | Implement five roles: Coordinator, Data Analyst, Experimenter, Reviewer and Interpreter | Must |
-| R2.2 | Agents run real analysis tools (not just text generation) and share one experiment record | Must |
-| R2.3 | Check that modelling choices are statistically justified, using Causal Directed Graphs and False Discovery Rate control | Must |
-| R2.4 | Keep a human in the loop: the modeller approves changes, and approvals are logged | Must |
-| R2.5 | Provide a chat interface through which the modeller works with the team | Must |
-| R2.6 | Test the team on a small set of ground-truth tasks | Must |
-| R2.7 | Assess effectiveness qualitatively with a fixed, structured protocol, and report concrete episodes | Must |
-| R2.8 | Report performance insights: task completion time, response time and token usage | Must |
+| Done | ID | Requirement | Priority |
+|------|----|-------------|----------|
+| ⬜ | R2.1 | Implement five roles: Coordinator, Data Analyst, Experimenter, Reviewer and Interpreter | Must |
+| ⬜ | R2.2 | Agents run real analysis tools (not just text generation) and share one experiment record | Must |
+| ⬜ | R2.3 | Check that modelling choices are statistically justified, using Causal Directed Graphs and False Discovery Rate control | Must |
+| ⬜ | R2.4 | Keep a human in the loop: the modeller approves changes, and approvals are logged | Must |
+| ⬜ | R2.5 | Provide a chat interface through which the modeller works with the team | Must |
+| ⬜ | R2.6 | Test the team on a small set of ground-truth tasks | Must |
+| ⬜ | R2.7 | Assess effectiveness qualitatively with a fixed, structured protocol, and report concrete episodes | Must |
+| ⬜ | R2.8 | Report performance insights: task completion time, response time and token usage | Must |
 
 ### D3: Generative Data Science Report
 
-| ID | Requirement | Priority |
-|----|-------------|----------|
-| R3.1 | Literature and evidence review of generative data science approaches compared with established methods | Must |
-| R3.2 | Review of current cybersecurity analytics approaches | Must |
-| R3.3 | Description of the datasets used, including label limitations | Must |
-| R3.4 | Benchmark results for the TFMs (from D1) | Must |
-| R3.5 | Results from tests with the Meta-Statistician (from D2) | Must |
-| R3.6 | Discussion of where the new technology adds value in cybersecurity anomaly detection and where classical approaches remain the better choice | Must |
-| R3.7 | Limitations of the results and recommendations for Avanade | Must |
+| Done | ID | Requirement | Priority |
+|------|----|-------------|----------|
+| ⬜ | R3.1 | Literature and evidence review of generative data science approaches compared with established methods | Must |
+| ⬜ | R3.2 | Review of current cybersecurity analytics approaches | Must |
+| ⬜ | R3.3 | Description of the datasets used, including label limitations | Must |
+| ⬜ | R3.4 | Benchmark results for the TFMs (from D1) | Must |
+| ⬜ | R3.5 | Results from tests with the Meta-Statistician (from D2) | Must |
+| ⬜ | R3.6 | Discussion of where the new technology adds value in cybersecurity anomaly detection and where classical approaches remain the better choice | Must |
+| ⬜ | R3.7 | Limitations of the results and recommendations for Avanade | Must |
 
 ### D4: Executive Pitch for a Proposed Accelerator
 
-| ID | Requirement | Priority |
-|----|-------------|----------|
-| R4.1 | A shorter review of the findings aimed at business stakeholders | Must |
-| R4.2 | A short pitch proposing an accelerator package with a defined value proposition | Must |
-| R4.3 | Evidence of benefits and limitations for modellers and analysts | Must |
-| R4.4 | Proposed reusable components and service offering | Must |
-| R4.5 | Costs, risks and a recommendation to proceed, revise or stop | Must |
+| Done | ID | Requirement | Priority |
+|------|----|-------------|----------|
+| ⬜ | R4.1 | A shorter review of the findings aimed at business stakeholders | Must |
+| ⬜ | R4.2 | A short pitch proposing an accelerator package with a defined value proposition | Must |
+| ⬜ | R4.3 | Evidence of benefits and limitations for modellers and analysts | Must |
+| ⬜ | R4.4 | Proposed reusable components and service offering | Must |
+| ⬜ | R4.5 | Costs, risks and a recommendation to proceed, revise or stop | Must |
 
 ## Stretch Requirements
 
 > Additional requirements if time permits.
 
-| ID | Stretch requirement |
-|----|---------------------|
-| S1 | Add further baselines to the benchmark: logistic regression, random forest, and unsupervised detectors (Isolation Forest, Local Outlier Factor, robust z-score / EWMA on request rate) |
-| S2 | Compare point-anomaly detection on single requests with collective anomaly detection on sliding windows per visitor |
-| S3 | Manually review a held-out set of traffic that the models flag but fail2ban did not, to look for attacks the rule-based labels miss |
-| S4 | Use the SSH brute-force labels as a separate mini-dataset |
-| S5 | Compare the agent-assisted workflow with a plain-script workflow on the same task, scored with an agreed rubric |
-| S6 | Run the agent team on Microsoft Fabric as well as Azure |
-| S7 | Repeat the benchmark on a second cybersecurity dataset to test whether the results generalise |
-| S8 | Deploy the agent team (D2) as a hosted service on Azure |
+| Done | ID | Stretch requirement |
+|------|----|---------------------|
+| ⬜ | S1 | Add further baselines to the benchmark: logistic regression, random forest, and unsupervised detectors (Isolation Forest, Local Outlier Factor, robust z-score / EWMA on request rate) |
+| ⬜ | S2 | Compare point-anomaly detection on single requests with collective anomaly detection on sliding windows per visitor |
+| ⬜ | S3 | Manually review a held-out set of traffic that the models flag but fail2ban did not, to look for attacks the rule-based labels miss |
+| ⬜ | S4 | Use the SSH brute-force labels as a separate mini-dataset |
+| ⬜ | S5 | Compare the agent-assisted workflow with a plain-script workflow on the same task, scored with an agreed rubric |
+| ⬜ | S6 | Run the agent team on Microsoft Fabric as well as Azure |
+| ⬜ | S7 | Repeat the benchmark on a second cybersecurity dataset to test whether the results generalise |
+| ⬜ | S8 | Deploy the agent team (D2) as a hosted service on Azure |
 
 ## Target Users and Stakeholders
 
@@ -196,6 +202,7 @@ The system is an internal proof of concept for technical staff. It is not intend
 > Any existing codebase, APIs, databases or platforms the project must work with, and whether or when the team will get access to them.
 
 - **Client brief and research wiki:** [elikling/ucl-cybersecurity-ml](https://github.com/elikling/ucl-cybersecurity-ml), provided by Avanade. The team has access.
+- **Client research notebook (NotebookLM):** [shared notebook](https://notebook.google.com/notebook/a3c905fb-4967-4335-adbe-fb28404603cf) with research notes and sources, provided by Eli Kling (Avanade).
 - **Dataset:** the anonymised Wendover web-server logs (see [Data](#data)), already supplied.
 - **Azure (Azure OpenAI and hosting):** LLM provider for D2, and hosting platform if the stretch deployment (S8) goes ahead. Environment variables are set up (`.env.example`); subscription access and funding are still to be confirmed with Avanade.
 - **Tabular Foundation Models:** TabPFN, TabICL and TabDPT / Mitra, used through their published Python packages and weights.
@@ -210,7 +217,7 @@ There is no existing Avanade codebase that the project must integrate with.
 ### Constraints
 
 - **Time:** development stops on 12 Mar 2027. Five team members split between two strands alongside other modules.
-- **Data:** one month of logs from a single small website. Labels come from fail2ban rules, not an independent ground truth. The data may not be shared outside the project.
+- **Data:** logs from a single small website. Labels cover one month (6 Sep – 7 Oct), the access and error logs cover only 15 days (23 Sep – 7 Oct). Labels come from fail2ban rules, not an independent ground truth. The data may not be shared outside the project.
 - **Compute:** TFMs have limits on training-set size and run much faster on a GPU. All models get the same fixed compute budget.
 - **Cost:** LLM calls and Azure hosting cost money; who pays has not yet been agreed.
 - **Licensing:** TFM weights and libraries have their own licences, which must be checked before use and before any commercial reuse.
@@ -234,7 +241,7 @@ There is no existing Avanade codebase that the project must integrate with.
 
 | Deliverable | Accepted when | Confirmed by |
 |-------------|---------------|--------------|
-| D1 | A clean checkout runs the benchmark end to end with one documented command, and produces, for XGBoost and all three TFMs, accuracy, sensitivity and recall at the fixed false-alert budget, with confidence intervals, calibration and feature importance (R1.1–R1.7) | Demo to the client at a biweekly build; the client or TA reruns it from the repository |
+| D1 | A clean checkout runs the benchmark end to end with one documented command, and produces, for XGBoost and all three TFMs, accuracy and recall at the fixed false-alert budget, with confidence intervals, calibration and feature importance (R1.1–R1.7) | Demo to the client at a biweekly build; the client or TA reruns it from the repository |
 | D2 | All five roles work through the chat interface, run real tools, share one experiment record and require human approval; the team has been tested on the ground-truth tasks, with episodes and performance figures reported (R2.1–R2.8). Azure hosting is a stretch goal (S8) | Live demo to the client, on Azure if deployed |
 | D3 | The report covers R3.1–R3.7, cites its sources, states uncertainty and limitations, and labels anything illustrative | Client reviews a draft and the final version |
 | D4 | The slide deck and talk cover R4.1–R4.5 and end with a clear proceed / revise / stop recommendation | Presented to the client |
@@ -267,7 +274,7 @@ Requirements were approved by the client by email before 9 Nov 2026. Acceptance 
 
 > Will technical support or a mentor be provided by the project partner? In particular, for more specialised domain or development knowledge.
 
-Eli Kling (Enterprise AI Capability Lead, Avanade) is the main contact for domain and technical guidance, through regular Teams meetings and email. Avanade provides the project brief and a research wiki ([elikling/ucl-cybersecurity-ml](https://github.com/elikling/ucl-cybersecurity-ml)). Academic support comes from the supervisor (Graham Roberts) and the TA (Wonduk Seo), who meet the team weekly.
+Eli Kling (Enterprise AI Capability Lead, Avanade) is the main contact for domain and technical guidance, through regular Teams meetings and email. Avanade provides the project brief and a research wiki ([elikling/ucl-cybersecurity-ml](https://github.com/elikling/ucl-cybersecurity-ml)). Academic support comes from the supervisor (Dr Yun Fu) and the TA (Wonduk Seo), who meet the team weekly.
 
 To confirm with Avanade: whether further Avanade specialists (cybersecurity, Azure) can be contacted when needed.
 
@@ -321,7 +328,7 @@ To confirm with Avanade: whether further Avanade specialists (cybersecurity, Azu
 
 > Any data required for the project. Is it freely available, and not subject to any restrictions such as copyright? Will the data be available on time, and does it have any special storage requirements (e.g., due to size or restricted accessibility)?
 
-**Dataset:** anonymised web-server logs from a small, volunteer-run UK leisure / ecommerce website, 6 Sep to 7 Oct 2026 (31 days). Full details are in the [dataset card](D1-Models-Benchmark/data/DATACARD-wendover.md).
+**Dataset:** anonymised web-server logs from a small, volunteer-run UK leisure / ecommerce website, 6 Sep to 7 Oct 2026 for the attack labels; the access and error logs cover only 23 Sep to 7 Oct 2026 (15 days). Full details are in the [dataset card](D1-Models-Benchmark/data/DATACARD-wendover.md).
 
 | File | Contents | Rows |
 |------|----------|------|
@@ -329,7 +336,7 @@ To confirm with Avanade: whether further Avanade specialists (cybersecurity, Azu
 | `error_log.csv` | Apache error log entries | 6,452 |
 | `attack_labels.csv` | fail2ban ban episodes (ground-truth labels) | 1,155 |
 
-- **Labels:** derived from fail2ban jails (path scans, WordPress login brute force, SSH brute force and others). 743 attacker IPs out of 7,607 unique IPs. The labels reflect fail2ban's rule thresholds, so they miss low-and-slow attacks.
+- **Labels:** derived from fail2ban jails (path scans, WordPress login brute force, SSH brute force and others). 743 attacker IPs out of 7,607 unique IPs. The labels reflect fail2ban's rule thresholds, so they miss low-and-slow attacks. (Note: a quick check with Claude found only 706 attacker IPs in the supplied attack_labels.csv. To be confirmed.)
 - **Availability:** already supplied, with `SHA256SUMS` to check integrity.
 - **Restrictions:** the data belongs to the originating website operator. It is used only for this project and **may not be shared, published or redistributed**.
 - **Storage:** small (about 32 MB). Must be kept only in a private repository or private storage; processed data is never committed.
@@ -385,3 +392,4 @@ Until Avanade chooses a licence, the code is "all rights reserved" ([LICENCE.md]
 |---------|------|--------|--------------------|
 | 0.1 | 17 Nov 2026 | Michal Kassa | Initial version |
 | 0.2 | 18 Nov 2026 | Michal Kassa | Filled in remaining sections from the Deliverables deck and repository; Azure deployment moved to stretch requirements |
+| 0.3 | 30 Nov 2026 | Yulin Ding | Updated with new information |

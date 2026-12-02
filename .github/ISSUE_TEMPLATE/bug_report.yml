@@ -1,0 +1,58 @@
+name: Bug report
+description: Something in the code, data pipeline or CI isn't working as intended
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - "D1 Models benchmark"
+        - "D2 Meta-Statistician"
+        - "D3 Report"
+        - "D4 Executive pitch"
+        - "Repo / CI / docs"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What's wrong?
+      placeholder: The feature table has duplicate rows for some ip_id / window pairs.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. uv run pytest tests/test_features.py
+        2. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual
+      description: What should happen, and what happens instead?
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python version, branch or commit
+      placeholder: macOS 26, Python 3.11, main @ abc1234
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Paste any relevant terminal output. Never paste raw log rows from the dataset or secrets.
+      render: shell

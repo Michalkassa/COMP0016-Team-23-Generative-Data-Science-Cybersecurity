@@ -1,0 +1,127 @@
+name: Task
+description: A piece of work on the timeline (see D2-TIMELINE.md)
+title: "[Task]: "
+labels: ["task"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One issue per task. Check [D2-TIMELINE.md](https://github.com/Michalkassa/COMP0016-Team-23-Generative-Data-Science-Cybersecurity/blob/main/D2-TIMELINE.md) for the step and checkpoint, and [SPECIFICATION.md](https://github.com/Michalkassa/COMP0016-Team-23-Generative-Data-Science-Cybersecurity/blob/main/SPECIFICATION.md#detailed-requirements) for the requirement.
+        You don't need to list every step. Whoever takes the task can edit the issue and add their plan.
+
+  - type: dropdown
+    id: requirements
+    attributes:
+      label: Spec link
+      description: Which requirement(s) does this cover? Pick all that apply.
+      multiple: true
+      options:
+        - "R1.1 Dataset, task, data quality and leakage (DAG)"
+        - "R1.2 Parse logs and build features"
+        - "R1.3 Train / validation / test split"
+        - "R1.4 Threshold at false-alert budget"
+        - "R1.5 Train XGBoost and the three TFMs"
+        - "R1.6 Accuracy and recall at the budget"
+        - "R1.7 Confidence intervals, calibration, feature importance"
+        - "R1.8 Reproducible benchmark"
+        - "R1.9 Compute cost per model"
+        - "R2.1 Five agent roles"
+        - "R2.2 Real tools and one shared experiment record"
+        - "R2.3 Statistical checks (DAG, FDR)"
+        - "R2.4 Human in the loop, approvals logged"
+        - "R2.5 Chat interface"
+        - "R2.6 Ground-truth tasks"
+        - "R2.7 Qualitative evaluation protocol"
+        - "R2.8 Performance insights (time, tokens)"
+        - "R3.1 Literature review"
+        - "R3.2 Cybersecurity analytics review"
+        - "R3.3 Dataset description"
+        - "R3.4 Benchmark results"
+        - "R3.5 Meta-Statistician results"
+        - "R3.6 Discussion"
+        - "R3.7 Limitations and recommendations"
+        - "R4.1 Business review of findings"
+        - "R4.2 Accelerator pitch"
+        - "R4.3 Benefits and limitations"
+        - "R4.4 Reusable components and service offering"
+        - "R4.5 Costs, risks, recommendation"
+        - "S1–S8 Stretch requirement (say which below)"
+        - "None (admin, repo, meetings)"
+    validations:
+      required: true
+
+  - type: input
+    id: features
+    attributes:
+      label: Feature / task IDs
+      description: D2 feature IDs (F01–F34), ground-truth tasks (GT-01–GT-06), or stretch ID, if any.
+      placeholder: "F04, F05, F06"
+
+  - type: dropdown
+    id: checkpoint
+    attributes:
+      label: Checkpoint
+      description: Which checkpoint with Eli is this for?
+      options:
+        - "CP1 – Structure and a responding agent (8 Dec)"
+        - "CP2 – Agent and skill files (12 Jan)"
+        - "CP3 – Basic functionality (2 Feb, Prototype 1)"
+        - "CP4 – Add more (23 Feb)"
+        - "CP5 – Evaluate (9 Mar, Prototype 2)"
+        - "Not tied to a checkpoint"
+    validations:
+      required: true
+
+  - type: textarea
+    id: purpose
+    attributes:
+      label: Purpose
+      description: What do we want to find out or build, and how does it move the project forward?
+      placeholder: Without an approval gate the agents could change the experiment record unchecked, which breaks R2.4. Everything else in D2 writes through this gate.
+    validations:
+      required: true
+
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: What result counts as finished? Make it checkable.
+      placeholder: |
+        - [ ] Unit test: an unapproved change leaves the record unchanged
+        - [ ] Every approval and rejection is written to the decision log
+        - [ ] Merged through a reviewed pull request with CI passing
+    validations:
+      required: true
+
+  - type: textarea
+    id: next
+    attributes:
+      label: Next step
+      description: What happens after this, depending on the result?
+      placeholder: |
+        Works → Data Analyst tools (2.4, 2.5) can write to the record.
+        Doesn't work / schema needs changing → raise at the next team meeting before 2.4 starts.
+    validations:
+      required: true
+
+  - type: textarea
+    id: plan
+    attributes:
+      label: Plan (filled in by whoever takes the task)
+      description: How you intend to do it. Optional when opening the issue.
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+
+  - type: textarea
+    id: open
+    attributes:
+      label: Open questions / review needed
+      description: Anything still undecided in the spec, questions for Eli, or who should review this.
+      placeholder: "@Michalkassa to review the schema before implementation. Ask Eli whether..."
+
+  - type: textarea
+    id: resources
+    attributes:
+      label: Resources / links
+      description: Papers, docs, related issues or anything useful to start from.
