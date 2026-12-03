@@ -42,7 +42,7 @@ Compare 3+ options for every major decision.
 Update this table in the same PR as your work: whenever you open a pull request or edit a document, add a row here describing what you did.
 
 - **Date**: roughly when you did the work (YYYY-MM-DD). Usually today; for earlier work, use an approximate past date.
-- **Did**: 1–3 items starting with a verb (e.g. "Added…", "Wrote…", "Reviewed…"). Use `<br>` for line breaks.
+- **Did**: items (e.g. "Added…", "Wrote…", "Reviewed…"). Use `<br>` for line breaks.
 - **Evidence**: link the PR, commit, issue or document.
 - Non-code work counts too: research, meeting notes, reviews, video editing.
 
