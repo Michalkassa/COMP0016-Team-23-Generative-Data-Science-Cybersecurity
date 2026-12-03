@@ -42,3 +42,7 @@ htmlcov/
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+# D2 evaluation outputs (regenerated each run)
+D2-Meta-Statistician/eval/results/*
+!D2-Meta-Statistician/eval/results/.gitkeep

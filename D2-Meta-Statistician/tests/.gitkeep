@@ -1,0 +1,1 @@
+pytest tests, run in CI with a fake model.
