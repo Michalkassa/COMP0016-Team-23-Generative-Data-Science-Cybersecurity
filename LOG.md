@@ -54,7 +54,8 @@ Update this table in the same PR as your work: whenever you open a pull request 
 | 2026-11-09 | Yulin Ding | Did the Example Interface for Agent Team section | Coursework 1 |
 | 2026-11-09 | Victor Mauger | Did the Domain Problem section | Coursework 1 |
 | 2026-11-09 | Zixi Wang | Did the Technical Requirements section | Coursework 1 |
-| 2026-12-02 | Yulin Ding | Proposed team workflow<br>Summarised TA notes<br>Split D2 Step 1 into tasks<br>Built D2 folder structure and templates<br>Researched model choice<br>Compared UCL GPU options | #14, #15, #17, #5, #6, #18 |
+| 2026-12-06 | Yulin Ding | Proposed team workflow<br>Summarised TA notes<br>Responsible for D2 Step 1 | #14, #15, #17, #5, #6, #18, #20, #22|
+
 
 ## AI use
 
