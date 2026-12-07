@@ -55,9 +55,10 @@ Update this table in the same PR as your work: whenever you open a pull request 
 | 2026-11-09 | Victor Mauger | Did the Domain Problem section | Coursework 1 |
 | 2026-11-09 | Zixi Wang | Did the Technical Requirements section | Coursework 1 |
 | 2026-12-06 | Yulin Ding | Proposed team workflow<br>Summarised TA notes<br>Responsible for D2 Step 1 | #14, #15, #17, #5, #6, #18, #20, #22|
-
+| 2026-11-30 to 2026-12-06 | Zixi Wang | Prepared the D1 Wendover log coverage and provisional split check with Codex for the next lab. | [Wendover coverage check](D1-Models-Benchmark/data/DATACARD-wendover.md#coverage-check-for-the-http-benchmark) |
 
 ## AI use
 
 | Date | Member | Tool | Used for | Checked how |
 |---|---|---|---|---|
+| 2026-12-06 | Zixi Wang | Codex | Analysed exported timestamps and provisional HTTP labels; drafted the data-card update. | Computed coverage and split counts directly from the CSVs with Python; checked the Markdown diff with `git diff --check`. |

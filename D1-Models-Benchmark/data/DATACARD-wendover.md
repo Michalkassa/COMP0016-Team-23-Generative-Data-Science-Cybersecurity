@@ -1,9 +1,10 @@
 # Web Server Anomaly Detection Dataset
 
 Real web-server traffic from a small, volunteer-run UK leisure/ecommerce site
-(identity genericized — see Anonymization), covering **2026-09-06 to
-2026-10-07** (31 days), with ground-truth attack labels derived from a live
-intrusion-prevention system (fail2ban) running against the same traffic.
+(identity genericized — see Anonymization). The exported access and error
+logs contain entries on all **15 dates from 2026-09-23 to 2026-10-07**.
+The fail2ban label export contains ban starts from **2026-09-06 to
+2026-10-07**.
 
 ## Files
 
@@ -59,6 +60,39 @@ thresholds*, not an independent ground truth. They're a reasonable proxy for
 - `recidive` is a meta-jail (it watches fail2ban's own ban history for
   repeat offenders), not an independent detection — treat it as a severity
   escalation flag on an IP already caught elsewhere, not a new attack type.
+
+## Coverage check for the HTTP benchmark
+
+The common timestamp range of the two log CSVs is 2026-09-23
+00:06:45.544675 through 2026-10-07 19:54:03.728162, using timestamps as
+exported. Of 1,155 recorded bans, 628 started within that range and 22
+started earlier and were still active when it began.
+
+The following diagnostic split uses access-log rows within the common
+range. A request is positive if its `ip_id` and timestamp fall within
+an HTTP ban interval, including both endpoints. SSH and repeat-offender
+escalation labels are excluded. Bans marked `still_banned_at_export`
+are treated as active through the end of the common range.
+
+A window is a fixed 10-minute clock interval per visitor with at least
+one request. A window is positive if it contains at least one positive
+request. Requests are counted as exported, including duplicate rows.
+
+| Split | Dates in 2026 | Requests | Positive requests | Distinct positive visitors | Windows | Positive windows |
+|---|---|---:|---:|---:|---:|---:|
+| Train | 23 Sep–1 Oct | 81,129 | 5,247 | 151 | 17,792 | 224 |
+| Validation | 2–4 Oct | 24,282 | 376 | 41 | 5,733 | 48 |
+| Test | 5–7 Oct | 23,649 | 491 | 72 | 5,782 | 82 |
+
+The train and test date ranges are clipped at the exact endpoints above.
+The split boundaries and 10-minute windows are provisional. Counts support
+a pilot across all three splits. The validation and test splits span only
+three calendar dates each, and windows from the same visitor can be
+correlated. Full benchmark sufficiency depends on the agreed label
+definition and uncertainty at the required false-alert rate. Requests that
+triggered a ban can precede its start, so the interval label measures
+activity during a ban. Additional matching logs for 6–22 September, if
+available, could extend the evaluation period.
 
 ## Anonymization
 
