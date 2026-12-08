@@ -63,3 +63,4 @@ Update this table in the same PR as your work: whenever you open a pull request 
 | Date | Member | Tool | Used for | Checked how |
 |---|---|---|---|---|
 | 2026-12-06 | Zixi Wang | Codex | Analysed exported timestamps and provisional HTTP labels; drafted the data-card update. | Computed coverage and split counts directly from the CSVs with Python; checked the Markdown diff with `git diff --check`. |
+| 2026-12-08 | Michal Kassa | Claude Code | Drafted the five D2 agent files, `context.md`, the charts skill, runner changes and tests, from answers to 20 clarifying questions. | Reviewed every file; `pytest` (65 tests) and `ruff check .` pass; ran 10 test prompts per model on local Ollama (`qwen3.5:4b`, `qwen3.5:9b`), fixed the issues found and reran. |
