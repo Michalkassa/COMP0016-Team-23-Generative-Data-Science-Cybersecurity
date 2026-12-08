@@ -11,7 +11,11 @@ parsed and not sent) followed by the shared context in context.md.
 
 Environment:
     OLLAMA_URL    Ollama server address (default http://localhost:11434)
-    OLLAMA_MODEL  model name (default qwen3.5:9b)
+    OLLAMA_MODEL    model name (default qwen3.5:9b)
+    OLLAMA_NUM_CTX  context window in tokens (default 16384). Ollama's own
+                    default (often 4096) is too small: it cuts the system prompt.
+    OLLAMA_THINK    "0" turns the model's thinking off (faster), "1" turns it
+                    on; unset leaves the model's default
 """
 
 import json
@@ -32,9 +36,23 @@ CONTEXT_FILE = BASE_DIR / "context.md"
 
 DEFAULT_OLLAMA_URL = "http://localhost:11434"
 DEFAULT_OLLAMA_MODEL = "qwen3.5:9b"
+# Role file + context.md is about 4k tokens; leave room for the chat and reasoning.
+DEFAULT_NUM_CTX = 16384
 
 # Some models put their reasoning inline in the content instead of a separate field.
 _THINK_BLOCK = re.compile(r"<think>.*?</think>", re.DOTALL)
+
+
+def _env_flag(name: str) -> bool | None:
+    """Read a yes/no environment variable; None if unset or empty."""
+    value = os.environ.get(name, "").strip().lower()
+    if not value:
+        return None
+    if value in ("1", "true", "yes", "on"):
+        return True
+    if value in ("0", "false", "no", "off"):
+        return False
+    raise ValueError(f"{name} must be 0 or 1, not {value!r}")
 
 
 class ChatModel(Protocol):
@@ -44,13 +62,34 @@ class ChatModel(Protocol):
 class OllamaModel:
     """Chat with a local Ollama server through its /api/chat endpoint."""
 
-    def __init__(self, url: str | None = None, model: str | None = None, timeout: float = 600):
+    def __init__(
+        self,
+        url: str | None = None,
+        model: str | None = None,
+        timeout: float = 600,
+        num_ctx: int | None = None,
+        think: bool | None = None,
+    ):
         self.url = (url or os.environ.get("OLLAMA_URL", DEFAULT_OLLAMA_URL)).rstrip("/")
         self.model = model or os.environ.get("OLLAMA_MODEL", DEFAULT_OLLAMA_MODEL)
         self.timeout = timeout
+        self.num_ctx = num_ctx or int(os.environ.get("OLLAMA_NUM_CTX", DEFAULT_NUM_CTX))
+        self.think = think if think is not None else _env_flag("OLLAMA_THINK")
+
+    def payload(self, messages: list[dict[str, str]]) -> dict[str, Any]:
+        """The JSON body sent to /api/chat."""
+        body: dict[str, Any] = {
+            "model": self.model,
+            "messages": messages,
+            "stream": False,
+            "options": {"num_ctx": self.num_ctx},
+        }
+        if self.think is not None:
+            body["think"] = self.think
+        return body
 
     def chat(self, messages: list[dict[str, str]]) -> str:
-        body = json.dumps({"model": self.model, "messages": messages, "stream": False})
+        body = json.dumps(self.payload(messages))
         request = urllib.request.Request(
             f"{self.url}/api/chat",
             data=body.encode("utf-8"),

@@ -1,7 +1,15 @@
 """Tests for runner.py. They use FakeModel, so Ollama is not needed."""
 
 import pytest
-from runner import AGENTS_DIR, load_context, load_role, run, split_frontmatter
+from runner import (
+    AGENTS_DIR,
+    DEFAULT_NUM_CTX,
+    OllamaModel,
+    load_context,
+    load_role,
+    run,
+    split_frontmatter,
+)
 
 
 class FakeModel:
@@ -77,3 +85,33 @@ def test_unclosed_frontmatter_raises():
 def test_frontmatter_must_be_a_mapping():
     with pytest.raises(ValueError, match="mapping"):
         split_frontmatter("---\n- a\n- b\n---\nbody\n")
+
+
+def test_ollama_payload_sets_a_large_context_window(monkeypatch):
+    monkeypatch.delenv("OLLAMA_NUM_CTX", raising=False)
+    monkeypatch.delenv("OLLAMA_THINK", raising=False)
+    body = OllamaModel(model="m").payload([{"role": "user", "content": "hi"}])
+
+    assert body["options"] == {"num_ctx": DEFAULT_NUM_CTX}
+    assert "think" not in body
+    assert body["stream"] is False
+
+
+@pytest.mark.parametrize(("value", "expected"), [("0", False), ("1", True), ("off", False)])
+def test_ollama_think_from_environment(monkeypatch, value, expected):
+    monkeypatch.setenv("OLLAMA_THINK", value)
+
+    assert OllamaModel(model="m").payload([])["think"] is expected
+
+
+def test_ollama_num_ctx_from_environment(monkeypatch):
+    monkeypatch.setenv("OLLAMA_NUM_CTX", "8192")
+
+    assert OllamaModel(model="m").payload([])["options"]["num_ctx"] == 8192
+
+
+def test_bad_think_value_raises(monkeypatch):
+    monkeypatch.setenv("OLLAMA_THINK", "maybe")
+
+    with pytest.raises(ValueError, match="OLLAMA_THINK"):
+        OllamaModel(model="m")
