@@ -21,3 +21,7 @@ target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["D2-Meta-Statistician/tests"]
+pythonpath = ["D2-Meta-Statistician"]

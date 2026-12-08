@@ -1,5 +1,32 @@
 # Agentic Meta-Statistician (AMS) — D2
 
+## How to use
+
+1. Start [Ollama](https://ollama.com) and pull the model: `ollama pull qwen3.5:9b`
+2. From the repository root, send a message to a role:
+
+   ```
+   python D2-Meta-Statistician/runner.py <role> "your message"
+
+   # Example
+   python D2-Meta-Statistician/runner.py coordinator "Hello, who are you?"
+   ```
+
+   The reply is printed. Each run is a new conversation; earlier messages are not remembered.
+   Only `coordinator` is filled in so far.
+
+3. Optional: set `OLLAMA_URL` (default `http://localhost:11434`) or `OLLAMA_MODEL`
+   (default `qwen3.5:9b`) to use another server or model.
+
+Run the tests (no Ollama needed):
+
+```
+python -m pip install pytest ruff
+python -m pytest
+python -m ruff check .
+```
+Add `--fix` to auto-fix simple issues (e.g. import order): `python -m ruff check . --fix`
+
 Can an AI team improve a modeller's analysis without adding errors?
 
 A small agentic team that helps cybersecurity modellers **formulate questions, challenge assumptions, run approved analyses and improve the evidence**, not just write code or summarise. Roles may share one model and run in sequence. Test case: the D1 detection study.
