@@ -56,6 +56,7 @@ Update this table in the same PR as your work: whenever you open a pull request 
 | 2026-11-09 | Zixi Wang | Did the Technical Requirements section | Coursework 1 |
 | 2026-12-06 | Yulin Ding | Proposed team workflow<br>Summarised TA notes<br>Responsible for D2 Step 1 | #14, #15, #17, #5, #6, #18, #20, #22|
 | 2026-11-30 to 2026-12-06 | Zixi Wang | Prepared the D1 Wendover log coverage and provisional split check with Codex for the next lab. | [Wendover coverage check](D1-Models-Benchmark/data/DATACARD-wendover.md#coverage-check-for-the-http-benchmark) |
+| 2026-12-08 | Michal Kassa | Wrote the five D2 agent files (Coordinator, Data Analyst, Experimenter, Reviewer, Interpreter) and the shared context<br>Updated the runner (frontmatter parsing, shared context, Ollama context window)<br>Added the charts skill and tests<br>Tested the agents on local Ollama models and fixed the issues found | [#30](https://github.com/Michalkassa/COMP0016-Team-23-Generative-Data-Science-Cybersecurity/pull/30) |
 
 ## AI use
 
