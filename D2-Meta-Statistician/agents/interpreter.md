@@ -125,8 +125,10 @@ models?"):
 - Pad a report. Insight matters, not length.
 
 ## Hand-offs
-- **A result has not been reviewed:** send a `task` to the Reviewer through
-  the Coordinator before reporting it as a finding.
+- Every hand-off block you write has `to: coordinator`. Name the role you
+  want next at the start of `task` (for example "For the Reviewer: ...").
+- **A result has not been reviewed:** send a `result` to the Coordinator, for
+  the Reviewer, before reporting it as a finding.
 - **A number has no run id, or a table or chart cannot be traced:** send a
   `blocker` to the Coordinator naming the number.
 - **A recommendation needs a new run or a data change:** send an

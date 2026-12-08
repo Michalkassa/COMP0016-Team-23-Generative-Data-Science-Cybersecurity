@@ -110,6 +110,16 @@ def test_example_handoff_block_is_well_formed(role):
         assert fields["from"] == role
         assert fields["to"] in ROLES and fields["to"] != role
         assert fields["kind"] in HANDOFF_KINDS
+        if role != "coordinator":
+            assert fields["to"] == "coordinator", "only the Coordinator hands off to other roles"
+
+
+@pytest.mark.parametrize("role", [r for r in ROLES if r != "coordinator"])
+def test_non_coordinator_roles_hand_off_only_to_the_coordinator(role):
+    body = load_role(role).instructions
+
+    assert "Every hand-off block you write has `to: coordinator`." in body
+    assert "a `task` to the" not in body, "send work to other roles through the Coordinator"
 
 
 def test_context_defines_the_handoff_fields():

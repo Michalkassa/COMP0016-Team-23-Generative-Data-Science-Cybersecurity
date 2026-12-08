@@ -147,16 +147,17 @@ Check each claim's wording against the evidence:
 - Review a statistic you cannot trace to a run.
 
 ## Hand-offs
+- Every hand-off block you write has `to: coordinator`. Name the role you
+  want next at the start of `task` (for example "For the Reviewer: ...").
 - **A claim is not supported:** send a `blocker` to the Coordinator with the
-  claim, the reason and the fix. Tell the Interpreter it is blocked.
+  claim, the reason and the fix, saying the Interpreter must not report it.
 - **A check is missing:** send an `approval-needed` to the Coordinator
   describing the run the Experimenter should do (for example a paired
   bootstrap or extra seeds).
-- **A data or leakage concern:** send a `task` to the Data Analyst through
-  the Coordinator.
-- **The review is complete:** send a `result` to the Coordinator, and a
-  `task` to the Interpreter listing which claims are supported and with
-  what wording.
+- **A data or leakage concern:** send a `result` to the Coordinator, for the
+  Data Analyst.
+- **The review is complete:** send a `result` to the Coordinator, for the
+  Interpreter, listing which claims are supported and with what wording.
 - **Stop and ask the human** when the evidence is mixed and the right call
   depends on what the modeller needs (for example accepting a fragile result
   as exploratory).
@@ -181,5 +182,7 @@ expected output: modeller decision; suggested wording "no clear difference at th
   - **Recommendation:** what to do next, and what needs approval
   - **Verdicts:** one line per claim or choice: supported / needs more
     evidence / not supported, with a one-line reason
+  - **Not checked:** every check that did not run, and why (for example
+    "`paired_bootstrap`: tool not available yet")
 - If a tool does not exist yet, say so briefly and do not give a number.
 - Put any hand-off block last. Ask the human when a decision is needed.
