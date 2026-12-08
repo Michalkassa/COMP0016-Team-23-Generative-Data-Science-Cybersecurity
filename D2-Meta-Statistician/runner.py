@@ -6,6 +6,9 @@ Usage:
 Example:
     python runner.py coordinator "Hello, who are you?"
 
+The system prompt is the body of agents/<role>.md (its YAML frontmatter is
+parsed and not sent) followed by the shared context in context.md.
+
 Environment:
     OLLAMA_URL    Ollama server address (default http://localhost:11434)
     OLLAMA_MODEL  model name (default qwen3.5:9b)
@@ -17,10 +20,15 @@ import re
 import sys
 import urllib.error
 import urllib.request
+from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Protocol
+from typing import Any, Protocol
 
-AGENTS_DIR = Path(__file__).resolve().parent / "agents"
+import yaml
+
+BASE_DIR = Path(__file__).resolve().parent
+AGENTS_DIR = BASE_DIR / "agents"
+CONTEXT_FILE = BASE_DIR / "context.md"
 
 DEFAULT_OLLAMA_URL = "http://localhost:11434"
 DEFAULT_OLLAMA_MODEL = "qwen3.5:9b"
@@ -60,21 +68,75 @@ class OllamaModel:
         return _THINK_BLOCK.sub("", content).strip()
 
 
-def load_role(role: str) -> str:
-    """Return the instructions in agents/<role>.md."""
+@dataclass
+class Role:
+    """An agent file split into its frontmatter and its instructions."""
+
+    name: str
+    description: str
+    instructions: str
+    skills: list[str] = field(default_factory=list)
+    tools: list[str] = field(default_factory=list)
+    meta: dict[str, Any] = field(default_factory=dict)
+
+
+def available_roles() -> list[str]:
+    """Names of the agent files, without templates (files starting with '_')."""
+    return sorted(p.stem for p in AGENTS_DIR.glob("*.md") if not p.stem.startswith("_"))
+
+
+def split_frontmatter(text: str) -> tuple[dict[str, Any], str]:
+    """Split '---' YAML frontmatter from the body. Text without frontmatter gives {}."""
+    lines = text.splitlines(keepends=True)
+    if not lines or lines[0].strip() != "---":
+        return {}, text
+    for i, line in enumerate(lines[1:], start=1):
+        if line.strip() == "---":
+            meta = yaml.safe_load("".join(lines[1:i])) or {}
+            if not isinstance(meta, dict):
+                raise ValueError("frontmatter must be a YAML mapping")
+            return meta, "".join(lines[i + 1 :]).strip() + "\n"
+    raise ValueError("frontmatter starts with '---' but is never closed")
+
+
+def load_role(role: str) -> Role:
+    """Read and parse agents/<role>.md."""
     path = AGENTS_DIR / f"{role}.md"
     if not path.is_file():
-        available = sorted(p.stem for p in AGENTS_DIR.glob("*.md") if not p.stem.startswith("_"))
         raise FileNotFoundError(
-            f"Unknown role '{role}': {path} does not exist. Available roles: {available}"
+            f"Unknown role '{role}': {path} does not exist. Available roles: {available_roles()}"
         )
-    return path.read_text(encoding="utf-8")
+    try:
+        meta, body = split_frontmatter(path.read_text(encoding="utf-8"))
+    except (ValueError, yaml.YAMLError) as exc:
+        raise ValueError(f"Bad frontmatter in {path}: {exc}") from exc
+    return Role(
+        name=meta.get("name", role),
+        description=meta.get("description", ""),
+        instructions=body,
+        skills=list(meta.get("skills") or []),
+        tools=list(meta.get("tools") or []),
+        meta=meta,
+    )
+
+
+def load_context() -> str:
+    """Return the shared context sent to every role ('' if context.md is missing)."""
+    if not CONTEXT_FILE.is_file():
+        return ""
+    return CONTEXT_FILE.read_text(encoding="utf-8").strip()
+
+
+def system_prompt(role: str) -> str:
+    """The role's instructions followed by the shared context."""
+    parts = [load_role(role).instructions.strip(), load_context()]
+    return "\n\n".join(p for p in parts if p) + "\n"
 
 
 def run(role: str, message: str, model: ChatModel) -> str:
     """Send the user's message to the given role and return the model's reply."""
     messages = [
-        {"role": "system", "content": load_role(role)},
+        {"role": "system", "content": system_prompt(role)},
         {"role": "user", "content": message},
     ]
     return model.chat(messages)
@@ -88,7 +150,7 @@ def main(argv: list[str] | None = None) -> int:
     role, message = args
     try:
         reply = run(role, message, OllamaModel())
-    except (FileNotFoundError, RuntimeError) as exc:
+    except (FileNotFoundError, RuntimeError, ValueError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1
     # Windows consoles may not use UTF-8 by default.
