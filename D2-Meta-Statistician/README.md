@@ -1,8 +1,23 @@
 # Agentic Meta-Statistician (AMS) — D2
 
+## Model
+
+| Where | Model | Size |
+|---|---|---|
+| UCL cluster (cream or vanilla), called from our laptops | `qwen3.8:27b` (Q4_K_M) | about 18 GB, fits on one 24 GB GPU |
+| Own laptop | `qwen3.5:9b`, or `qwen3.5:4b` with less memory | Qwen3.8 has no small version |
+
+Why Qwen: strong at tool calling (the agents call Python tools for the statistics), the same
+tool-call format from 4B to 27B, matches the course examples, and free (Apache 2.0).
+Qwen3.8 27B is the newest Qwen we can run locally, and it is also in the Azure (Microsoft Foundry)
+catalogue, so we could keep it if D2 is deployed on Azure later. The choice is recorded in
+[LOG.md](../LOG.md#decisions).
+
 ## How to use
 
-1. Start [Ollama](https://ollama.com) and pull the model: `ollama pull qwen3.5:9b`
+1. Start [Ollama](https://ollama.com) and pull a model:
+   - on your laptop: `ollama pull qwen3.5:9b` (or `qwen3.5:4b`)
+   - on the cluster: `ollama pull qwen3.8:27b`
 2. From the repository root, send a message to a role:
 
    ```
@@ -16,7 +31,8 @@
    Only `coordinator` is filled in so far.
 
 3. Optional: set `OLLAMA_URL` (default `http://localhost:11434`) or `OLLAMA_MODEL`
-   (default `qwen3.5:9b`) to use another server or model.
+   (default `qwen3.5:9b`) to use another server or model. To use the cluster model from your
+   laptop, point `OLLAMA_URL` at the cluster's Ollama server and set `OLLAMA_MODEL=qwen3.8:27b`.
 
 Run the tests (no Ollama needed):
 
