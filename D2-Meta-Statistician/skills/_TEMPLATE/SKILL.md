@@ -1,4 +1,3 @@
-
 ---
 name: skill-name         # same as the folder name, e.g. data-checks
 description: When to use this skill, in one sentence.
