@@ -4,7 +4,8 @@
 
 | Where | Model | Size |
 |---|---|---|
-| UCL cluster (cream or vanilla), called from our laptops | `qwen3.8:27b` (Q4_K_M) | about 18 GB, fits on one 24 GB GPU |
+| UCL CS servers (cream or vanilla), remote | `qwen3.8:27b` (Q4_K_M) | about 18 GB, fits on one 24 GB GPU |
+| 1.05 lab machine, remote / in person | `qwen3.8:27b` (Q4_K_M) | about 18 GB, fits on one 24 GB GPU |
 | Own laptop | `qwen3.5:9b`, or `qwen3.5:4b` with less memory | Qwen3.8 has no small version |
 
 Why Qwen: strong at tool calling (the agents call Python tools for the statistics), the same
