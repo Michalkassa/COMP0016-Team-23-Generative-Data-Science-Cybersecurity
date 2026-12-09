@@ -31,6 +31,7 @@ Compare 3+ options for every major decision.
 
 | Date | Decision | Options compared | Why | Agreed by |
 |---|---|---|---|---|
+| 2026-12-09 | D2 GPU (proposed by Yulin Ding, #18): run models on the UCL CS timeshare servers cream and vanilla (4x Quadro RTX 6000, 24 GB each), called from our laptops; small models on our own laptops for quick checks or when both are busy | cream/vanilla; blaze (4x Titan X 12 GB); lab machines MPEB 1.21/1.05; Remote Workstation Service; CS HPC cluster | No booking, available any time, only a CS account needed, and 24 GB fits a 27–32B model at Q4_K_M. Limits: shared with the department, one GPU per person; use vanilla if cream is busy. Blaze is older (backup only), lab machines reboot twice a week and are shared, remote workstations need booking and wipe data each session, HPC is usually not given to taught students. GPU memory is from NVIDIA specs; check on login. | - |
 
 ## Risks
 
@@ -56,9 +57,11 @@ Update this table in the same PR as your work: whenever you open a pull request 
 | 2026-11-09 | Zixi Wang | Did the Technical Requirements section | Coursework 1 |
 | 2026-12-06 | Yulin Ding | Proposed team workflow<br>Summarised TA notes<br>Responsible for D2 Step 1 | #14, #15, #17, #5, #6, #18, #20, #22|
 | 2026-11-30 to 2026-12-06 | Zixi Wang | Prepared the D1 Wendover log coverage and provisional split check with Codex for the next lab. | [Wendover coverage check](D1-Models-Benchmark/data/DATACARD-wendover.md#coverage-check-for-the-http-benchmark) |
+| 2026-12-09 | Michal Kassa | Recorded the D2 GPU choice (cream/vanilla) from Yulin Ding's research in #18 | [Decisions](#decisions) |
 
 ## AI use
 
 | Date | Member | Tool | Used for | Checked how |
 |---|---|---|---|---|
 | 2026-12-06 | Zixi Wang | Codex | Analysed exported timestamps and provisional HTTP labels; drafted the data-card update. | Computed coverage and split counts directly from the CSVs with Python; checked the Markdown diff with `git diff --check`. |
+| 2026-12-09 | Michal Kassa | Claude Code | Wrote Yulin Ding's GPU research (#18) into LOG.md and the D2 timeline. | Read the diff against #18. |
