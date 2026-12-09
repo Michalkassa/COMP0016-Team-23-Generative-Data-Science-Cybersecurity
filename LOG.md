@@ -31,7 +31,7 @@ Compare 3+ options for every major decision.
 
 | Date | Decision | Options compared | Why | Agreed by |
 |---|---|---|---|---|
-| 2026-12-09 | D2 GPU (proposed by Yulin Ding, #18): run models on the UCL CS timeshare servers cream and vanilla (4x Quadro RTX 6000, 24 GB each), called from our laptops; small models on our own laptops for quick checks or when both are busy | cream/vanilla; blaze (4x Titan X 12 GB); lab machines MPEB 1.21/1.05; Remote Workstation Service; CS HPC cluster | No booking, available any time, only a CS account needed, and 24 GB fits a 27–32B model at Q4_K_M. Limits: shared with the department, one GPU per person; use vanilla if cream is busy. Blaze is older (backup only), lab machines reboot twice a week and are shared, remote workstations need booking and wipe data each session, HPC is usually not given to taught students. GPU memory is from NVIDIA specs; check on login. | - |
+| 2026-12-09 | run models on the UCL CS timeshare servers cream and vanilla (4x Quadro RTX 6000, 24 GB each) or the MPEB 1.05 lab machines (RTX 3090, 24 GB), called from our laptops; small models on our own laptops for quick checks or when none of them has a free GPU | cream/vanilla; blaze (4x Titan X 12 GB); lab machines MPEB 1.21/1.05; Remote Workstation Service; CS HPC cluster | No booking, available any time, only a CS account needed, and 24 GB fits a 27–32B model at Q4_K_M. Limits: shared with the department, one GPU per person; use vanilla if cream is busy. Blaze is older (backup only), lab machines reboot twice a week and are shared, remote workstations need booking and wipe data each session, HPC is usually not given to taught students. GPU memory is from NVIDIA specs; check on login. | - |
 
 ## Risks
 
