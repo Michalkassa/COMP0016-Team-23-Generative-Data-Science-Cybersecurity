@@ -1,6 +1,6 @@
 # D2 Timeline: Meta-Statistician
 
-The agents run on a local model on the UCL cluster. Agents are files and skills. Each step ends with a checkpoint (CP) with Eli. Tick a box when its **Done** is true.
+The agents run on a local model on the UCL CS timeshare GPU servers cream and vanilla, or on the MPEB 1.05 lab machines (see [LOG.md](LOG.md#decisions)). Agents are files and skills. Each step ends with a checkpoint (CP) with Eli. Tick a box when its **Done** is true.
 
 | Step | Checkpoint with Eli |
 |---|---|
