@@ -31,6 +31,7 @@ Compare 3+ options for every major decision.
 
 | Date | Decision | Options compared | Why | Agreed by |
 |---|---|---|---|---|
+| 2026-12-09 | D2 model (candidate, proposed by Yulin Ding): `qwen3.8:27b` (Q4_K_M) on cream or vanilla, called from our laptops; `qwen3.5:9b` or `qwen3.5:4b` for running on our own laptops | Qwen3.8 27B (Q4_K_M); Qwen3.5 9B; Qwen3.5 4B | Qwen: strong at tool calling (agents call Python tools for the statistics), same tool-call format from 4B to 27B, matches the course examples, free (Apache 2.0). 3.8 27B: about 18 GB so fits on one 24 GB GPU, newest Qwen we can run locally, and in the Azure (Microsoft Foundry) catalogue so we could keep it if D2 is deployed on Azure. Qwen3.8 has no small version, so laptops use Qwen3.5. | - |
 
 ## Risks
 
@@ -56,6 +57,7 @@ Update this table in the same PR as your work: whenever you open a pull request 
 | 2026-11-09 | Zixi Wang | Did the Technical Requirements section | Coursework 1 |
 | 2026-12-06 | Yulin Ding | Proposed team workflow<br>Summarised TA notes<br>Responsible for D2 Step 1 | #14, #15, #17, #5, #6, #18, #20, #22|
 | 2026-11-30 to 2026-12-06 | Zixi Wang | Prepared the D1 Wendover log coverage and provisional split check with Codex for the next lab. | [Wendover coverage check](D1-Models-Benchmark/data/DATACARD-wendover.md#coverage-check-for-the-http-benchmark) |
+| 2026-12-09 | Michal Kassa | Documented the D2 model and quantization proposed by Yulin Ding (`qwen3.8:27b`, Q4_K_M) | [Decisions](#decisions), [D2 README](D2-Meta-Statistician/README.md#model) |
 | 2026-12-08 | Michal Kassa | Wrote the five D2 agent files (Coordinator, Data Analyst, Experimenter, Reviewer, Interpreter) and the shared context<br>Updated the runner (frontmatter parsing, shared context, Ollama context window)<br>Added the charts skill and tests<br>Tested the agents on local Ollama models and fixed the issues found | [#30](https://github.com/Michalkassa/COMP0016-Team-23-Generative-Data-Science-Cybersecurity/pull/30) |
 
 ## AI use
@@ -63,4 +65,5 @@ Update this table in the same PR as your work: whenever you open a pull request 
 | Date | Member | Tool | Used for | Checked how |
 |---|---|---|---|---|
 | 2026-12-06 | Zixi Wang | Codex | Analysed exported timestamps and provisional HTTP labels; drafted the data-card update. | Computed coverage and split counts directly from the CSVs with Python; checked the Markdown diff with `git diff --check`. |
+| 2026-12-09 | Michal Kassa | Claude Code | Wrote Yulin Ding's model proposal into the README, timeline and LOG. | Read the diff against my notes. |
 | 2026-12-08 | Michal Kassa | Claude Code | Drafted the five D2 agent files, `context.md`, the charts skill, runner changes and tests, from answers to 20 clarifying questions. | Reviewed every file; `pytest` (65 tests) and `ruff check .` pass; ran 10 test prompts per model on local Ollama (`qwen3.5:4b`, `qwen3.5:9b`), fixed the issues found and reran. |
