@@ -19,7 +19,7 @@ Winter break is roughly 19 Dec – 10 Jan, so Step 2 is light work. Elevator pit
 - [ ] Skill file template (`skills/<skill>/SKILL.md`). **Done:** merged.
 - [ ] Get cluster accounts. **Done:** everyone can log in.
 - [ ] Find GPU type and memory. **Done:** written in [LOG.md](LOG.md).
-- [ ] Choose model and quantization. **Done:** written in LOG.md.
+- [x] Choose model and quantization. **Done:** written in LOG.md (`qwen3.8:27b`, Q4_K_M).
 - [ ] Download the model to the cluster. **Done:** weights stored on the cluster.
 - [ ] Write a job script to start the model. **Done:** model starts with one command.
 - [ ] Send a test prompt. **Done:** model replies.
