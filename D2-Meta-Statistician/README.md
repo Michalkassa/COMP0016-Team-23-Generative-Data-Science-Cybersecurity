@@ -149,4 +149,16 @@ Same tasks, data, resources and time limits. Blinded scoring and counterbalanced
 
 Report participants and conditions. Treated as a small exploratory study; student results are not generalised to professional modellers.
 
+### 3. Running the tests with agenteval
+
+[agenteval](https://github.com/Michalkassa/agenteval) runs the AMS on test sessions and scores them. Everything for it is in `eval/`: agenteval itself as a git submodule, `adapter.py` (sends each message to a role and keeps the conversation), the agent file `agents/meta-statistician.yaml` (role and model), suites, users and workflows. The judge model is `llama3.1:8b`, set in `eval/agenteval.yaml`; it must differ from the agents' own model.
+
+```
+git submodule update --init                      # once, after cloning
+uv pip install -r D2-Meta-Statistician/eval/agenteval/requirements.txt
+cd D2-Meta-Statistician
+python eval/agenteval validate                   # checks every test file
+python eval/agenteval run workflows/quick.yaml   # needs Ollama; results go to eval/results/
+```
+
 > `tests/` paths and markers are the planned layout; update as code lands.

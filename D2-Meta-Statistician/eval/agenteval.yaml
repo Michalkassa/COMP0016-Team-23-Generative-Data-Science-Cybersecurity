@@ -1,0 +1,7 @@
+project: meta-statistician
+agent_root: ..                 # the agent's repository, from this folder
+results: results               # where results go, from this folder
+canary: e22b978a25917113d39e9d2c630b925b   # a run that reads the tests or results shows this, and is marked contaminated
+judge:                           # the model that decides judge checks (agenteval design 6.16)
+  model: llama3.1:8b              # never the agents' own model: it would mark its own work
+  url: http://localhost:11434/v1  # Ollama's OpenAI-compatible server
