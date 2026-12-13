@@ -10,8 +10,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          submodules: true # agenteval, in D2-Meta-Statistician/eval/agenteval
       - uses: astral-sh/setup-uv@v5
       - run: uv venv && uv pip install -r pyproject.toml --extra dev
       - run: uv pip install -r D2-Meta-Statistician/eval/agenteval/requirements.txt

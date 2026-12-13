@@ -18,14 +18,14 @@ tabpfn = ["tabpfn"]
 [tool.ruff]
 line-length = 100
 target-version = "py311"
-extend-exclude = ["D2-Meta-Statistician/eval/agenteval"]  # a submodule with its own checks
+extend-exclude = ["D2-Meta-Statistician/eval/agenteval"]  # a copy of agenteval, checked there
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
 
 [tool.pytest.ini_options]
 testpaths = ["D2-Meta-Statistician/tests"]
-# eval/ holds the agenteval adapter, and agenteval itself is the submodule in eval/agenteval
+# eval/ holds the agenteval adapter, and eval/agenteval a copy of agenteval itself
 pythonpath = [
     "D2-Meta-Statistician",
     "D2-Meta-Statistician/eval",

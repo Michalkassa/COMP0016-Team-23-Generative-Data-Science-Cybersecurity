@@ -151,14 +151,15 @@ Report participants and conditions. Treated as a small exploratory study; studen
 
 ### 3. Running the tests with agenteval
 
-[agenteval](https://github.com/Michalkassa/agenteval) runs the AMS on test sessions and scores them. Everything for it is in `eval/`: agenteval itself as a git submodule, `adapter.py` (sends each message to a role and keeps the conversation), the agent file `agents/meta-statistician.yaml` (role and model), suites, users and workflows. The judge model is `llama3.1:8b`, set in `eval/agenteval.yaml`; it must differ from the agents' own model.
+[agenteval](https://github.com/Michalkassa/agenteval) runs the AMS on test sessions and scores them. Everything for it is in `eval/`: a copy of agenteval itself (`eval/agenteval/VERSION` names the commit it came from), `adapter.py` (sends each message to a role and keeps the conversation), the agent file `agents/meta-statistician.yaml` (role and model), suites, users and workflows. The judge model is `llama3.1:8b`, set in `eval/agenteval.yaml`; it must differ from the agents' own model.
 
 ```
-git submodule update --init                      # once, after cloning
 uv pip install -r D2-Meta-Statistician/eval/agenteval/requirements.txt
 cd D2-Meta-Statistician
 python eval/agenteval validate                   # checks every test file
 python eval/agenteval run workflows/quick.yaml   # needs Ollama; results go to eval/results/
 ```
+
+To update agenteval, replace the copy with the newer one's `__main__.py`, `requirements.txt` and `src/agenteval/`, and write its commit into `VERSION`. It is a copy, not a git submodule, because the agenteval repository uses SHA-256 commit IDs and this one SHA-1, which git can't combine.
 
 > `tests/` paths and markers are the planned layout; update as code lands.
