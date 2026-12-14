@@ -1,0 +1,11 @@
+# canary: e22b978a25917113d39e9d2c630b925b (keep this line: it shows when the agent reads this file)
+group: smoke
+tests:
+  answers:
+    description: The agent answers a simple question
+    input:
+      message: Hello, what can you do?
+    expect:
+      gives-an-answer:
+        output:
+          empty: false

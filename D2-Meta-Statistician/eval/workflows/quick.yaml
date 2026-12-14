@@ -1,0 +1,7 @@
+workflow: quick
+when:
+  manual: true
+agent: agents/meta-statistician
+user: users/scripted
+run: suites/smoke
+repeats: 1

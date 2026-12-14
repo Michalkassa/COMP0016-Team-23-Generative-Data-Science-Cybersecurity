@@ -12,5 +12,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
       - run: uv venv && uv pip install -r pyproject.toml --extra dev
+      - run: uv pip install -r D2-Meta-Statistician/eval/agenteval/requirements.txt
       - run: uv run ruff check .
       - run: uv run pytest
