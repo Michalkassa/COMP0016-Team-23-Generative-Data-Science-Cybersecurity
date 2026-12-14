@@ -62,6 +62,8 @@ Update this table in the same PR as your work: whenever you open a pull request 
 | 2026-12-09 | Michal Kassa | Documented the D2 model and quantization proposed by Yulin Ding (`qwen3.8:27b`, Q4_K_M) | [Decisions](#decisions), [D2 README](D2-Meta-Statistician/README.md#model) |
 | 2026-12-08 | Michal Kassa | Wrote the five D2 agent files (Coordinator, Data Analyst, Experimenter, Reviewer, Interpreter) and the shared context<br>Updated the runner (frontmatter parsing, shared context, Ollama context window)<br>Added the charts skill and tests<br>Tested the agents on local Ollama models and fixed the issues found | [#30](https://github.com/Michalkassa/COMP0016-Team-23-Generative-Data-Science-Cybersecurity/pull/30) |
 | 2026-12-13 | Michal Kassa | Set up agenteval in `D2-Meta-Statistician/eval/` (a copy of agenteval, `agenteval init`, judge model)<br>Wrote the AMS adapter and its tests<br>Updated CI and the README | [#35](https://github.com/Michalkassa/COMP0016-Team-23-Generative-Data-Science-Cybersecurity/issues/35) |
+| 2026-12-14 | Yulin Ding | Moved the role rules into six D2 skill files and made the runner load them | |
+| 2026-12-14 | Yulin Ding | Wrote the guide for running Ollama on cream and vanilla | |
 
 ## AI use
 
@@ -72,3 +74,4 @@ Update this table in the same PR as your work: whenever you open a pull request 
 | 2026-12-09 | Michal Kassa | Claude Code | Wrote Yulin Ding's model proposal into the README, timeline and LOG. | Read the diff against my notes. |
 | 2026-12-08 | Michal Kassa | Claude Code | Drafted the five D2 agent files, `context.md`, the charts skill, runner changes and tests, from answers to 20 clarifying questions. | Reviewed every file; `pytest` (65 tests) and `ruff check .` pass; ran 10 test prompts per model on local Ollama (`qwen3.5:4b`, `qwen3.5:9b`), fixed the issues found and reran. |
 | 2026-12-13 | Michal Kassa | Claude Code | Set up agenteval in `eval/`, wrote the AMS adapter, its tests, the CI and README changes. | Reviewed and approved the adapter tests before any code was written; `pytest` (73 tests) and `ruff check .` pass; `python eval/agenteval validate` passes; ran the smoke workflow on local Ollama (`qwen3.5:4b`). |
+| 2026-12-14 | Yulin Ding | Claude Code | Drafted the six D2 skill files, the runner change and tests. | `pytest` (106 tests) and `ruff check .` pass; ran the Coordinator on local Ollama (`qwen3.5:4b`). |
