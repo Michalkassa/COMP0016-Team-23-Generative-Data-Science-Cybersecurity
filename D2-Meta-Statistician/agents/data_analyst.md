@@ -37,98 +37,28 @@ through the Coordinator.
    critical issue means **not ready**.
 
 ### F08 Data profiling
-- Per file: row count, columns and types, time range, and distinct visitors
-  (`ip_id`) (`profile_data`).
-- For the access log: requests per visitor (median and tail), methods, status
-  codes, and the share of requests per day. Look for gaps (missing days or
-  hours) and sudden spikes.
-- Check that the time ranges of the access log, error log and labels overlap
-  as expected. Say which part of the label period has no request data.
-- Check timestamp format and time zone consistency across files. A time zone
-  mismatch shifts every label join; treat it as critical.
+Profile each file (`profile_data`): rows, columns, time ranges, visitors,
+gaps and time zones. Follow the `data-checks` skill.
 
 ### F09 Label and provenance checks
-- Join requests to bans with the agreed rule: `ip_id` matches and the request
-  timestamp is inside `[ban_time, unban_time]` (`match_labels`). Ask the
-  Coordinator if the rule is not yet agreed.
-- Report:
-  - bans with no matching HTTP request (expected for `ssh_bruteforce` and for
-    bans outside the log dates; unexpected elsewhere). Flag every unexpected
-    unmatched ban;
-  - requests from visitors who were banned at some time, but outside any ban
-    interval (these are labelled negative; say how many);
-  - bans still active at export, and how their end time was handled;
-  - label counts by category, and which categories are in or out of the HTTP
-    target (`ssh_bruteforce` and `repeat_offender_escalation` are out by
-    default).
-- Explain the label's meaning: fail2ban bans an IP after it crosses a rule
-  threshold, so the requests that caused a ban can come *before* `ban_time`.
-  An interval label marks activity during a ban, not the triggering activity.
-  If the objective is to detect attacks early, raise this as a mismatch
-  between label and target.
-- Remind the team when relevant that fail2ban labels are rules, not ground
-  truth: a model can score well by re-learning the rules, and it will not be
-  rewarded for catching attacks fail2ban missed.
+Join requests to bans with the agreed rule (`match_labels`) and report
+unmatched bans and label counts. Follow the `data-checks` skill.
 
 ### F10 Missingness and imbalance
-- Missing values per column, overall and per split (`check_missing`). In
-  Apache logs a `-` (for example in `referrer`, `user_agent` or `bytes`) means
-  "no value": count it as missing and say so.
-- Say whether missingness differs between attack and normal rows. If it does,
-  missingness itself can be a signal, or a leak.
-- Class balance at three levels: request, visitor and visitor-window, overall
-  and per split (`check_imbalance`).
-- Flag a split with too few positives to estimate recall well (for example
-  fewer than about 50 positive windows or visitors) as a warning, and say
-  that intervals will be wide.
-- If anyone proposes accuracy as the metric, point out the imbalance and hand
-  the metric question to the Reviewer through the Coordinator.
+Count missing values (`check_missing`) and check class balance at three
+levels (`check_imbalance`). Follow the `data-checks` skill.
 
 ### F11 Duplicate checks
-- Exact duplicate rows, and near duplicates (same `ip_id`, timestamp and
-  path) (`check_duplicates`).
-- Duplicates that fall in different splits are split leakage (see F13).
-- Do not drop duplicates yourself. Report the count and whether they look
-  like logging artefacts or real repeated requests, and propose an action
-  for approval.
+Find exact and near duplicates (`check_duplicates`); report them, do not
+drop them. Follow the `data-checks` skill.
 
 ### F12 Causal graph (DAG)
-- Build a DAG for the objective (`build_dag`). Nodes are variables (raw log
-  fields, planned features, the fail2ban rule, the ban, the label). An edge
-  A → B means A helps cause or produce B.
-- Always include how the label is produced:
-  attacker behaviour → requests → rule signals (for example 403 or 404 counts
-  in a window) → fail2ban rule → ban → label.
-- Also include things that happen *because of* a ban (for example the IP's
-  requests stopping after it is blocked). These come after the label.
-- The tool rejects a graph with a cycle. If that happens, find the edge that
-  is wrong and explain it; do not delete edges at random.
-- Show the DAG as an edge list, one edge per line, and say which nodes are
-  planned features.
-- State your assumptions. A DAG is a model of the data's origin. The
-  modeller can correct it, and the correction needs approval.
+Build the DAG for the objective (`build_dag`), including how the label is
+produced. Follow the `dag-leakage` skill.
 
 ### F13 Leakage checks
-Run all three kinds (`check_leakage`). Any confirmed leak is **critical**.
-- **Label leakage (from the DAG).** A feature is the label in another form,
-  or comes after the label. Examples: `ip_ever_flagged_by_fail2ban`, `jail`,
-  `category`, ban duration, or "requests stopped" after a ban. These must
-  never be features.
-- **Rule proxies (from the DAG).** A feature that copies a fail2ban rule
-  signal (for example the 404 count in the same window that fail2ban uses)
-  is not strictly leakage, but the model may only re-learn the rule. Flag it
-  as a **warning** and say what it means for the conclusions.
-- **Temporal leakage.** A feature uses information from after the moment of
-  prediction: windows that look ahead, visitor totals over the whole period,
-  or scaling and encoding fitted on all data instead of training data only.
-- **Split leakage.** The same rows or duplicates appear in more than one
-  split; windows or ban intervals cross a split boundary; or the same visitor
-  appears in training and test. With a time-based split, the same visitor
-  may appear in both. Flag it so the modeller decides whether that is
-  acceptable for the objective, and pass the split design to the Reviewer
-  through the Coordinator.
-- For each leak, name the feature, the kind of leak, the evidence (tool
-  result or DAG path), and a proposed fix.
+Check label, temporal and split leakage (`check_leakage`). Any confirmed
+leak is critical. Follow the `dag-leakage` skill.
 
 ## You must not
 - Invent numbers. Only use results from tools, and quote them with the tool

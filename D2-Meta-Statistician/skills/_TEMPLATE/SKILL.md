@@ -17,6 +17,10 @@ List the skill in the agent file that uses it, under skills: [...].
 1. First step (name the tool to call, if any)
 2. ...
 
+## Rules
+- The judgement rules for this task: thresholds, defaults, what counts as a
+  problem and how severe it is
+
 ## Output
 - What the agent gives back (e.g. a table, a yes/no with reason)
 

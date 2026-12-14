@@ -17,7 +17,7 @@ catalogue, so we could keep it if D2 is deployed on Azure later. The choice is r
 ## How to use
 
 1. Start [Ollama](https://ollama.com) and pull a model:
-   - on your laptop: `ollama pull qwen3.5:9b` (or `qwen3.5:4b`)
+   - on your laptop: `ollama pull qwen3.5:4b` (or `qwen3.5:9b`)
    - on the cluster: `ollama pull qwen3.8:27b`
 2. From the repository root, send a message to a role:
 
@@ -29,10 +29,10 @@ catalogue, so we could keep it if D2 is deployed on Azure later. The choice is r
    ```
 
    The reply is printed. Each run is a new conversation; earlier messages are not remembered.
-   Only `coordinator` is filled in so far.
+   Roles: `coordinator`, `data_analyst`, `experimenter`, `reviewer`, `interpreter`.
 
 3. Optional: set `OLLAMA_URL` (default `http://localhost:11434`) or `OLLAMA_MODEL`
-   (default `qwen3.5:9b`) to use another server or model. To use the cluster model from your
+   (default `qwen3.5:4b`) to use another server or model. To use the cluster model from your
    laptop, point `OLLAMA_URL` at the cluster's Ollama server and set `OLLAMA_MODEL=qwen3.8:27b`.
 
 Run the tests (no Ollama needed):

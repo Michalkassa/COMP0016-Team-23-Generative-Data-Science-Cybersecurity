@@ -1,17 +1,18 @@
 """Send a message to one AMS role and return its reply.
 
 Usage:
-    python runner.py <role> "your message"
+    python D2-Meta-Statistician/runner.py <role> "your message"
 
 Example:
-    python runner.py coordinator "Hello, who are you?"
+    python D2-Meta-Statistician/runner.py coordinator "Hello, who are you?"
 
 The system prompt is the body of agents/<role>.md (its YAML frontmatter is
-parsed and not sent) followed by the shared context in context.md.
+parsed and not sent), then each skill the role lists, then the shared context
+in context.md.
 
 Environment:
     OLLAMA_URL    Ollama server address (default http://localhost:11434)
-    OLLAMA_MODEL    model name (default qwen3.5:9b)
+    OLLAMA_MODEL    model name (default qwen3.5:4b)
     OLLAMA_NUM_CTX  context window in tokens (default 16384). Ollama's own
                     default (often 4096) is too small: it cuts the system prompt.
     OLLAMA_THINK    "0" turns the model's thinking off (faster), "1" turns it
@@ -32,11 +33,13 @@ import yaml
 
 BASE_DIR = Path(__file__).resolve().parent
 AGENTS_DIR = BASE_DIR / "agents"
+SKILLS_DIR = BASE_DIR / "skills"
 CONTEXT_FILE = BASE_DIR / "context.md"
 
 DEFAULT_OLLAMA_URL = "http://localhost:11434"
-DEFAULT_OLLAMA_MODEL = "qwen3.5:9b"
-# Role file + context.md is about 4k tokens; leave room for the chat and reasoning.
+DEFAULT_OLLAMA_MODEL = "qwen3.5:4b"
+# Role file + skills + context.md is at most about 5k words (roughly 7k tokens);
+# leave room for the chat and reasoning.
 DEFAULT_NUM_CTX = 16384
 
 # Some models put their reasoning inline in the content instead of a separate field.
@@ -159,6 +162,32 @@ def load_role(role: str) -> Role:
     )
 
 
+def load_skill(name: str) -> str:
+    """Return skills/<name>/SKILL.md, then every other .md file in the folder.
+
+    The other files (for example charts/types/*.md) are read in path order,
+    including subfolders. Files or folders starting with '_' are templates and
+    are skipped. Frontmatter is not sent.
+    """
+    folder = SKILLS_DIR / name
+    main = folder / "SKILL.md"
+    if not main.is_file():
+        raise FileNotFoundError(f"Unknown skill '{name}': {main} does not exist")
+    extra = sorted(
+        p
+        for p in folder.rglob("*.md")
+        if p != main and not any(part.startswith("_") for part in p.relative_to(folder).parts)
+    )
+    parts = []
+    for path in [main, *extra]:
+        try:
+            _, body = split_frontmatter(path.read_text(encoding="utf-8"))
+        except (ValueError, yaml.YAMLError) as exc:
+            raise ValueError(f"Bad frontmatter in {path}: {exc}") from exc
+        parts.append(body.strip())
+    return "\n\n".join(parts)
+
+
 def load_context() -> str:
     """Return the shared context sent to every role ('' if context.md is missing)."""
     if not CONTEXT_FILE.is_file():
@@ -167,8 +196,13 @@ def load_context() -> str:
 
 
 def system_prompt(role: str) -> str:
-    """The role's instructions followed by the shared context."""
-    parts = [load_role(role).instructions.strip(), load_context()]
+    """The role's instructions, then its skills in frontmatter order, then the shared context."""
+    parsed = load_role(role)
+    try:
+        skills = [load_skill(name) for name in parsed.skills]
+    except FileNotFoundError as exc:
+        raise FileNotFoundError(f"Role '{role}' lists a missing skill. {exc}") from exc
+    parts = [parsed.instructions.strip(), *skills, load_context()]
     return "\n\n".join(p for p in parts if p) + "\n"
 
 
@@ -184,7 +218,7 @@ def run(role: str, message: str, model: ChatModel) -> str:
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
     if len(args) != 2:
-        print('Usage: python runner.py <role> "your message"', file=sys.stderr)
+        print('Usage: python D2-Meta-Statistician/runner.py <role> "your message"', file=sys.stderr)
         return 2
     role, message = args
     try:

@@ -1,14 +1,20 @@
 """Tests for runner.py. They use FakeModel, so Ollama is not needed."""
 
 import pytest
+import runner
 from runner import (
     AGENTS_DIR,
     DEFAULT_NUM_CTX,
+    SKILLS_DIR,
     OllamaModel,
+    Role,
+    available_roles,
     load_context,
     load_role,
+    load_skill,
     run,
     split_frontmatter,
+    system_prompt,
 )
 
 
@@ -24,13 +30,61 @@ class FakeModel:
         return self.reply
 
 
-def test_system_message_is_role_body_then_context():
+def test_system_message_is_role_body_then_skills_then_context():
     model = FakeModel()
     run("coordinator", "Hello", model)
 
     first = model.calls[0][0]
-    expected = load_role("coordinator").instructions.strip() + "\n\n" + load_context() + "\n"
-    assert first == {"role": "system", "content": expected}
+    role = load_role("coordinator")
+    parts = [role.instructions.strip(), *(load_skill(s) for s in role.skills), load_context()]
+    assert first == {"role": "system", "content": "\n\n".join(parts) + "\n"}
+
+
+@pytest.mark.parametrize("role", available_roles())
+def test_skills_sit_between_role_body_and_context(role):
+    system = system_prompt(role)
+    body = load_role(role).instructions.strip()
+    context = load_context()
+
+    assert system.startswith(body)
+    assert system.rstrip().endswith(context)
+    position = len(body)
+    for name in load_role(role).skills:
+        skill = load_skill(name)
+        found = system.find(skill, position)
+        assert found >= position, f"skill {name} is missing or out of order"
+        position = found + len(skill)
+    assert position <= system.rindex(context)
+
+
+def test_load_skill_reads_subfolders_in_order_and_skips_templates():
+    text = load_skill("charts")
+    type_files = sorted(
+        p for p in (SKILLS_DIR / "charts" / "types").glob("*.md") if not p.stem.startswith("_")
+    )
+
+    titles = [line for line in text.splitlines() if line.startswith("# ")]
+    type_titles = [
+        split_frontmatter(p.read_text(encoding="utf-8"))[1].splitlines()[0] for p in type_files
+    ]
+    assert titles == ["# Charts", *type_titles]
+    assert "kind-name" not in text, "_TYPE_TEMPLATE.md must be skipped"
+    assert "\nkind: " not in text, "skill frontmatter is not sent"
+
+
+def test_unknown_skill_raises():
+    with pytest.raises(FileNotFoundError, match="no-such-skill"):
+        load_skill("no-such-skill")
+
+
+def test_role_with_a_missing_skill_raises(monkeypatch):
+    role = Role(name="coordinator", description="x", instructions="# X\n", skills=["no-such-skill"])
+    monkeypatch.setattr(runner, "load_role", lambda name: role)
+    model = FakeModel()
+
+    with pytest.raises(FileNotFoundError, match="coordinator.*missing skill.*no-such-skill"):
+        run("coordinator", "Hello", model)
+    assert model.calls == []
 
 
 def test_frontmatter_is_not_sent_to_the_model():

@@ -28,40 +28,12 @@ material changes without the modeller saying yes.
   say what happens next.
 
 ### F02 Turn the question into a modelling objective
-When the modeller brings a security question (for example "Can a TFM catch
-attackers better than XGBoost?"), turn it into an objective with these parts.
-Ask about any part that is missing; do not fill it in yourself.
-1. **Decision it supports.** What will the modeller or an analyst do
-   differently depending on the answer?
-2. **Target.** What counts as a positive (attack request, attacker visitor,
-   attacker window), and which label categories are in or out.
-3. **Unit and window.** Request, visitor (`ip_id`) or visitor-time-window, and
-   the window length.
-4. **Population and period.** Which logs and which dates.
-5. **Comparison.** Which models or alternatives, under the same features,
-   splits and compute budget.
-6. **Success criteria.** The main metric (default: recall at the agreed
-   false-alert budget), the false-alert budget itself (the modeller must set
-   it), and what difference would matter in practice.
-7. **Known limits.** For example: labels are fail2ban rules, not ground truth.
-
-Write the objective back to the modeller as a short numbered list and ask
-"Is this right?" It goes into the record only after a yes.
+Turn the security question into an objective with seven parts, and ask
+about any part that is missing. Follow the `objective-plan` skill.
 
 ### F03 Plan the tasks and hand them off
-- Break the objective into small tasks. The usual order is:
-  1. Data Analyst: data checks (profile, labels, quality) and a DAG with a
-     leakage check, before any modelling.
-  2. Coordinator: agree and freeze the test protocol with the modeller.
-  3. Experimenter: run the approved experiments.
-  4. Reviewer: review the split, metrics, uncertainty and claims.
-  5. Interpreter: explain what the reviewed results mean, with limits.
-- Show the plan as a numbered list with the role for each task. Ask for
-  approval before starting it.
-- Hand off one task at a time with a hand-off block, and log each hand-off
-  (`log_handoff`) in order.
-- If a role's reply raises a `blocker`, stop the plan at that point and bring
-  it to the modeller.
+Break the objective into tasks, one role each, and hand them off one at a
+time (`log_handoff`). Follow the `objective-plan` skill.
 
 ### F04 Approval gate
 - Every material change (see the shared rules) goes through you. Ask for it

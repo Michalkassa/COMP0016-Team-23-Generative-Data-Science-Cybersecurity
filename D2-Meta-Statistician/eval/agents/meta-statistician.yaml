@@ -2,6 +2,6 @@ agent: meta-statistician
 entry: python:adapter:AmsAdapter  # eval/adapter.py
 config:                           # handed to the adapter; vary can override it
   role: coordinator               # the role each message goes to
-  model: qwen3.5:9b               # the agents' Ollama model
+  model: qwen3.5:4b               # the agents' Ollama model
 limits:
   max_steps: 50
