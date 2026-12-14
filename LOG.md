@@ -56,7 +56,7 @@ Update this table in the same PR as your work: whenever you open a pull request 
 | 2026-11-09 | Yulin Ding | Did the Example Interface for Agent Team section | Coursework 1 |
 | 2026-11-09 | Victor Mauger | Did the Domain Problem section | Coursework 1 |
 | 2026-11-09 | Zixi Wang | Did the Technical Requirements section | Coursework 1 |
-| 2026-12-06 | Yulin Ding | Proposed team workflow<br>Summarised TA notes<br>Responsible for D2 Step 1 | #14, #15, #17, #5, #6, #18, #20, #22|
+| 2026-12-06 | Yulin Ding | Proposed team workflow<br>Summarised TA notes<br>Responsible for D2 Step 1 | [#14](https://github.com/Michalkassa/COMP0016-Team-23-Generative-Data-Science-Cybersecurity/issues/14), [#15](https://github.com/Michalkassa/COMP0016-Team-23-Generative-Data-Science-Cybersecurity/issues/15), [#17](https://github.com/Michalkassa/COMP0016-Team-23-Generative-Data-Science-Cybersecurity/issues/17) |
 | 2026-11-30 to 2026-12-06 | Zixi Wang | Prepared the D1 Wendover log coverage and provisional split check with Codex for the next lab. | [Wendover coverage check](D1-Models-Benchmark/data/DATACARD-wendover.md#coverage-check-for-the-http-benchmark) |
 | 2026-12-09 | Michal Kassa | Recorded the D2 GPU choice (cream/vanilla) from Yulin Ding's research in #18 | [Decisions](#decisions) |
 | 2026-12-09 | Michal Kassa | Documented the D2 model and quantization proposed by Yulin Ding (`qwen3.8:27b`, Q4_K_M) | [Decisions](#decisions), [D2 README](D2-Meta-Statistician/README.md#model) |
