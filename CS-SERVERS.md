@@ -23,10 +23,10 @@ Host cream vanilla
 
 ### 2. First connection
 
-Click the `><` button (bottom left) → **Connect to Host** → `vanilla`.
+Click the `><` button (bottom left) → **Connect to Host** → `vanilla` / `cream`.
 - Platform: choose **Linux**.
 - "has fingerprint ..." prompt: choose **Continue** (don't type anything there).
-- Enter your CS password twice (knuckles, then vanilla).
+- Enter your CS password twice (knuckles, then vanilla / cream).
 
 ### 3. Install Ollama in your home folder
 
@@ -66,7 +66,7 @@ Your home folder is the same on every CS machine, so you only do the one-time se
 
 ### 1. Connect
 
-`><` → **Connect to Host** → `vanilla` (or `cream`). Open a terminal with `` Ctrl+` ``.
+`><` → **Connect to Host** → `vanilla` / `cream`. Open a terminal with `` Ctrl+` ``.
 
 ### 2. Stop any old Ollama
 
