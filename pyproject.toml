@@ -24,7 +24,7 @@ extend-exclude = ["D2-Meta-Statistician/eval/agenteval"]  # a copy of agenteval,
 select = ["E", "F", "I", "B", "UP"]
 
 [tool.pytest.ini_options]
-testpaths = ["D2-Meta-Statistician/tests"]
+testpaths = ["D1-Models-Benchmark/tests", "D2-Meta-Statistician/tests"]
 # eval/ holds the agenteval adapter, and eval/agenteval a copy of agenteval itself
 pythonpath = [
     "D2-Meta-Statistician",
