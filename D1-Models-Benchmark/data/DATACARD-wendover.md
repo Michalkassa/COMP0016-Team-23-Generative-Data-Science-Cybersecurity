@@ -11,13 +11,13 @@ The fail2ban label export contains ban starts from **2026-09-06 to
 - `access_log.csv` — one row per HTTP request (129,145 rows).
   Columns: `timestamp, ip_id, method, path, protocol, status, bytes, referrer, user_agent, ip_ever_flagged_by_fail2ban`
 - `error_log.csv` — Apache error log entries (6,452 rows): module, client, message.
-- `attack_labels.csv` — ground-truth attack episodes (1,155 rows).
+- `attack_labels.csv` — Fail2ban ban records (1,155 rows).
   Columns: `ban_time, unban_time, ip_id, jail, category`
 - `raw_sanitized/access.log`, `raw_sanitized/error.log` — the same data in
   original Apache combined-log / error-log text format, for anyone who wants
   to practice log parsing from scratch rather than starting from the CSV.
 
-## Ground-truth labels: how they were derived
+## How Fail2ban labels were derived
 
 The source host runs fail2ban with several purpose-built jails that watch the
 access/error logs in real time and ban an IP once it crosses a threshold
@@ -41,12 +41,10 @@ in `attack_labels.csv`.
 | xmlrpc_abuse | wordpress-xmlrpc | 2 |
 | bad_bot_useragent | apache-badbots | 1 |
 
-Unique attacker IPs: 743. Total unique IPs seen in the window: 7,607 — so
-roughly **1 in 10 distinct visitors was, at some point, an attacker** by this
-definition. That imbalance (and the fact it's measured per-IP, not
-per-request) is itself worth discussing in a report: per-request class
-balance is far more skewed, since each attacker IP typically fires many
-requests in a burst.
+The access export contains 7,173 distinct visitor IDs. The ban export covers
+a longer period and contains 706 distinct IDs across all jails. Of those,
+309 also appear somewhere in the access export. The pilot counts below
+additionally require a request from that visitor during an active HTTP ban.
 
 **Important caveat for the project**: these labels are *fail2ban's own rule
 thresholds*, not an independent ground truth. They're a reasonable proxy for
@@ -84,15 +82,27 @@ request. Requests are counted as exported, including duplicate rows.
 | Validation | 2–4 Oct | 24,282 | 376 | 41 | 5,733 | 48 |
 | Test | 5–7 Oct | 23,649 | 491 | 72 | 5,782 | 82 |
 
-The train and test date ranges are clipped at the exact endpoints above.
-The split boundaries and 10-minute windows are provisional. Counts support
-a pilot across all three splits. The validation and test splits span only
-three calendar dates each, and windows from the same visitor can be
-correlated. Full benchmark sufficiency depends on the agreed label
-definition and uncertainty at the required false-alert rate. Requests that
-triggered a ban can precede its start, so the interval label measures
-activity during a ban. Additional matching logs for 6–22 September, if
-available, could extend the evaluation period.
+The first and last dates are clipped at the exact coverage endpoints above.
+The proposed pilot uses these 9/3/3 calendar days. Its label measures
+activity during a ban. In the separate early-warning count, predicting an
+HTTP ban in the next 10 minutes gave just 11, 2 and 8 positive windows
+across the three splits.
+
+For the pilot, fit models on training data. Choose each model's threshold
+on validation data using a target false-alert rate of 1%, with 0.5% and 5%
+as sensitivity checks. Fix those thresholds before evaluating the test
+set. Report the observed false-alert rate (flagged label-negative windows
+divided by all label-negative windows) and recall for each test day.
+For uncertainty estimates, resample visitors and keep each selected
+visitor's windows together. Each held-out split covers just three dates.
+
+The export-wide `ip_ever_flagged_by_fail2ban` field can reveal future bans.
+Exclude it from model inputs. Only the five behavioural features listed in
+the [D1 README](../README.md#reproduce-the-wendover-pilot-splits) enter the
+pilot comparison. Additional days could extend coverage. Independent labels
+would allow the team to assess detection beyond Fail2ban's own decisions.
+The full benchmark dataset and Victor's review of the pilot remain open
+in [issue #23](https://github.com/Michalkassa/COMP0016-Team-23-Generative-Data-Science-Cybersecurity/issues/23).
 
 ## Anonymization
 
