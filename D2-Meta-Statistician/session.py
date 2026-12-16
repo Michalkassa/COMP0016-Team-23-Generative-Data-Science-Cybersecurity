@@ -24,6 +24,11 @@ DEFAULT_ROLE = "coordinator"
 Message = dict[str, str]
 
 
+def role_label(role: str) -> str:
+    """A role's name in words, e.g. "data_analyst" -> "Data Analyst"."""
+    return role.replace("_", " ").title()
+
+
 class StreamingModel(Protocol):
     def stream(self, messages: list[Message]) -> Iterable[ChatEvent]: ...
 
@@ -79,7 +84,7 @@ class ChatSession:
     @property
     def label(self) -> str:
         """The role's name in words, e.g. "Data Analyst"."""
-        return self.role.replace("_", " ").title()
+        return role_label(self.role)
 
     def send(self, message: str) -> Iterator[ChatEvent]:
         """Send a message and yield the reply as events. Raises ValueError if it is blank."""
