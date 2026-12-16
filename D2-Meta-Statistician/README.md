@@ -45,7 +45,20 @@ catalogue, so we could keep it if D2 is deployed on Azure later. The choice is r
    it on. The first reply is the slowest (the model reads the role's whole prompt), later
    ones are quicker.
 
-4. Optional: set `OLLAMA_URL` (default `http://localhost:11434`) or `OLLAMA_MODEL`
+4. Or chat in the browser:
+
+   ```
+   python D2-Meta-Statistician/web.py               # the Coordinator, on port 8000
+   python D2-Meta-Statistician/web.py reviewer --port 8001
+   ```
+
+   Open http://127.0.0.1:8000. The page shows the reply as it is written, with the role's
+   status (Idle / Working) in the team panel, and the time and tokens under each reply.
+   Reloading the page or pressing **New chat** starts a new conversation. The server listens
+   on your computer only and refuses requests from other websites. It is a local prototype:
+   one conversation, one reply at a time; Ctrl-C in the terminal stops it.
+
+5. Optional: set `OLLAMA_URL` (default `http://localhost:11434`) or `OLLAMA_MODEL`
    (default `qwen3.5:4b`) to use another server or model. To use the cluster model from your
    laptop, point `OLLAMA_URL` at the cluster's Ollama server and set `OLLAMA_MODEL=qwen3.8:27b`.
 
