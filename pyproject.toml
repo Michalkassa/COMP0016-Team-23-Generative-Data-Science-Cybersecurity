@@ -8,10 +8,14 @@ dependencies = [
     "pandas>=2.2",
     "scikit-learn>=1.5",
     "pyyaml>=6.0",
+    # D2 web chat (web.py): a small local server that streams replies to the page.
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.6", "jupyter>=1.0"]
+# httpx2: what FastAPI's TestClient uses, for the web chat tests.
+dev = ["pytest>=8", "ruff>=0.6", "jupyter>=1.0", "httpx2>=2.18"]
 # Check the TabPFN weights licence before use.
 tabpfn = ["tabpfn"]
 
