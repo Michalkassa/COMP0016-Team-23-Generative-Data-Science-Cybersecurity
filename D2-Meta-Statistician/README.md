@@ -31,7 +31,21 @@ catalogue, so we could keep it if D2 is deployed on Azure later. The choice is r
    The reply is printed. Each run is a new conversation; earlier messages are not remembered.
    Roles: `coordinator`, `data_analyst`, `experimenter`, `reviewer`, `interpreter`.
 
-3. Optional: set `OLLAMA_URL` (default `http://localhost:11434`) or `OLLAMA_MODEL`
+3. Or chat with a role in the terminal, keeping the conversation:
+
+   ```
+   python D2-Meta-Statistician/chat.py              # the Coordinator
+   python D2-Meta-Statistician/chat.py data_analyst
+   ```
+
+   While the model works you see "Coordinator is thinking… 12s"; the reply then appears word
+   by word, followed by the time taken and the tokens used. Type `/exit` or press Ctrl-D to
+   leave; Ctrl-C stops a reply without leaving. Thinking is off in the chat, because on a
+   small laptop model it can take minutes before the first word; set `OLLAMA_THINK=1` to turn
+   it on. The first reply is the slowest (the model reads the role's whole prompt), later
+   ones are quicker.
+
+4. Optional: set `OLLAMA_URL` (default `http://localhost:11434`) or `OLLAMA_MODEL`
    (default `qwen3.5:4b`) to use another server or model. To use the cluster model from your
    laptop, point `OLLAMA_URL` at the cluster's Ollama server and set `OLLAMA_MODEL=qwen3.8:27b`.
 

@@ -10,6 +10,8 @@ The system prompt is the body of agents/<role>.md (its YAML frontmatter is
 parsed and not sent), then each skill the role lists, then the shared context
 in context.md.
 
+For a chat that keeps the conversation and streams replies, see session.py and chat.py.
+
 Environment:
     OLLAMA_URL    Ollama server address (default http://localhost:11434)
     OLLAMA_MODEL    model name (default qwen3.5:4b)
@@ -25,9 +27,10 @@ import re
 import sys
 import urllib.error
 import urllib.request
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Protocol
+from typing import Any, Literal, Protocol
 
 import yaml
 
@@ -46,7 +49,7 @@ DEFAULT_NUM_CTX = 16384
 _THINK_BLOCK = re.compile(r"<think>.*?</think>", re.DOTALL)
 
 
-def _env_flag(name: str) -> bool | None:
+def env_flag(name: str) -> bool | None:
     """Read a yes/no environment variable; None if unset or empty."""
     value = os.environ.get(name, "").strip().lower()
     if not value:
@@ -60,6 +63,28 @@ def _env_flag(name: str) -> bool | None:
 
 class ChatModel(Protocol):
     def chat(self, messages: list[dict[str, str]]) -> str: ...
+
+
+EventKind = Literal["waiting", "thinking", "text", "done", "error"]
+
+
+@dataclass(frozen=True)
+class ChatEvent:
+    """One step of a streamed reply.
+
+    kind:  "waiting" (message sent, nothing back yet), "thinking" (a piece of the model's
+           reasoning), "text" (a piece of the answer), "done" (the reply is complete) or
+           "error" (the reply failed).
+    text:  the piece of thinking or answer; the whole answer on "done"; the message on "error".
+    The timings (in seconds) and token counts are set on "done" when they are known.
+    """
+
+    kind: EventKind
+    text: str = ""
+    seconds: float | None = None
+    first_word_seconds: float | None = None
+    prompt_tokens: int | None = None
+    reply_tokens: int | None = None
 
 
 class OllamaModel:
@@ -77,37 +102,96 @@ class OllamaModel:
         self.model = model or os.environ.get("OLLAMA_MODEL", DEFAULT_OLLAMA_MODEL)
         self.timeout = timeout
         self.num_ctx = num_ctx or int(os.environ.get("OLLAMA_NUM_CTX", DEFAULT_NUM_CTX))
-        self.think = think if think is not None else _env_flag("OLLAMA_THINK")
+        self.think = think if think is not None else env_flag("OLLAMA_THINK")
 
-    def payload(self, messages: list[dict[str, str]]) -> dict[str, Any]:
+    def payload(self, messages: list[dict[str, str]], stream: bool = False) -> dict[str, Any]:
         """The JSON body sent to /api/chat."""
         body: dict[str, Any] = {
             "model": self.model,
             "messages": messages,
-            "stream": False,
+            "stream": stream,
             "options": {"num_ctx": self.num_ctx},
         }
         if self.think is not None:
             body["think"] = self.think
         return body
 
-    def chat(self, messages: list[dict[str, str]]) -> str:
-        body = json.dumps(self.payload(messages))
-        request = urllib.request.Request(
+    def _request(
+        self, messages: list[dict[str, str]], stream: bool = False
+    ) -> urllib.request.Request:
+        """The POST request to /api/chat."""
+        return urllib.request.Request(
             f"{self.url}/api/chat",
-            data=body.encode("utf-8"),
+            data=json.dumps(self.payload(messages, stream)).encode("utf-8"),
             headers={"Content-Type": "application/json"},
             method="POST",
         )
+
+    def _open(self, messages: list[dict[str, str]], stream: bool = False):
+        """Send the request; raise RuntimeError if Ollama can't be reached."""
         try:
-            with urllib.request.urlopen(request, timeout=self.timeout) as response:
-                data = json.loads(response.read().decode("utf-8"))
+            return urllib.request.urlopen(self._request(messages, stream), timeout=self.timeout)
         except urllib.error.URLError as exc:
             raise RuntimeError(f"Could not reach Ollama at {self.url}: {exc}") from exc
+
+    def chat(self, messages: list[dict[str, str]]) -> str:
+        with self._open(messages) as response:
+            data = json.loads(response.read().decode("utf-8"))
 
         # Only the final answer is returned; any "thinking" field is dropped.
         content = data.get("message", {}).get("content", "")
         return _THINK_BLOCK.sub("", content).strip()
+
+    def stream(self, messages: list[dict[str, str]]) -> Iterator[ChatEvent]:
+        """Yield the reply as it is written: "thinking" and "text" pieces, then "done".
+
+        Raises RuntimeError if Ollama can't be reached, reports an error, sends something
+        that isn't JSON, or stops before the reply is complete.
+        """
+        with self._open(messages, stream=True) as response:
+            try:
+                for raw in response:
+                    data = _stream_line(raw)
+                    if data is None:
+                        continue
+                    yield from _stream_pieces(data)
+                    if data.get("done"):
+                        return
+            except OSError as exc:  # the connection dropped partway through
+                raise RuntimeError(f"Lost the connection to Ollama at {self.url}: {exc}") from exc
+        raise RuntimeError("Ollama's stream ended before the reply finished")
+
+
+def _stream_line(raw: bytes) -> dict[str, Any] | None:
+    """Parse one line of Ollama's stream; None for a blank line."""
+    try:
+        text = raw.decode("utf-8").strip()
+    except UnicodeDecodeError as exc:
+        raise RuntimeError(f"Ollama sent a line that is not valid UTF-8: {raw[:80]!r}") from exc
+    if not text:
+        return None
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise RuntimeError(f"Ollama sent a line that is not JSON: {text[:80]!r}") from exc
+    if not isinstance(data, dict):
+        raise RuntimeError(f"Ollama sent a line that is not a JSON object: {text[:80]!r}")
+    if "error" in data:
+        raise RuntimeError(f"Ollama reported an error: {data['error']}")
+    return data
+
+
+def _stream_pieces(data: dict[str, Any]) -> Iterator[ChatEvent]:
+    """The events in one parsed line: its thinking, its text, and "done" if it is the last."""
+    message = data.get("message") or {}
+    if message.get("thinking"):
+        yield ChatEvent("thinking", message["thinking"])
+    if message.get("content"):
+        yield ChatEvent("text", message["content"])
+    if data.get("done"):
+        yield ChatEvent(
+            "done", prompt_tokens=data.get("prompt_eval_count"), reply_tokens=data.get("eval_count")
+        )
 
 
 @dataclass
