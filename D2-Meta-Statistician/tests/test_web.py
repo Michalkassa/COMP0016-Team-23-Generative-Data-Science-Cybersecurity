@@ -101,14 +101,14 @@ def test_each_event_carries_all_its_fields():
 
 
 def test_conversation_is_kept_between_messages():
-    client, model, _ = server_with(reply("Hi Dana."), reply("Yes."))
+    client, model, _ = server_with(reply("Hi World."), reply("Yes."))
 
-    client.post("/api/chat", json={"message": "I'm Dana."})
+    client.post("/api/chat", json={"message": "I'm World."})
     client.post("/api/chat", json={"message": "Remember me?"})
 
     assert model.calls[1][1:] == [
-        {"role": "user", "content": "I'm Dana."},
-        {"role": "assistant", "content": "Hi Dana."},
+        {"role": "user", "content": "I'm World."},
+        {"role": "assistant", "content": "Hi World."},
         {"role": "user", "content": "Remember me?"},
     ]
 
@@ -176,8 +176,8 @@ def test_chat_accepts_messages_again_after_a_reply_is_stopped():
 
 
 def test_new_chat_forgets_the_conversation():
-    client, model, _ = server_with(reply("Hi Dana."), reply("Hello."))
-    client.post("/api/chat", json={"message": "I'm Dana."})
+    client, model, _ = server_with(reply("Hi World."), reply("Hello."))
+    client.post("/api/chat", json={"message": "I'm World."})
 
     response = client.post("/api/reset")
     client.post("/api/chat", json={"message": "Who am I?"})

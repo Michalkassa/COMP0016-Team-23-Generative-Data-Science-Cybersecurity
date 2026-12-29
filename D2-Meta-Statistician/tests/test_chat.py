@@ -71,13 +71,13 @@ def test_time_and_tokens_are_shown_after_each_reply():
 
 
 def test_conversation_is_kept_across_lines():
-    _, screen, model, _ = chat_with(reply("Hi Dana."), reply("Yes."), lines=["I'm Dana.", "And?"])
+    _, screen, model, _ = chat_with(reply("Hi World."), reply("Yes."), lines=["I'm World.", "And?"])
 
-    assert "Coordinator: Hi Dana." in screen
+    assert "Coordinator: Hi World." in screen
     assert "Coordinator: Yes." in screen
     assert model.calls[1][1:3] == [
-        {"role": "user", "content": "I'm Dana."},
-        {"role": "assistant", "content": "Hi Dana."},
+        {"role": "user", "content": "I'm World."},
+        {"role": "assistant", "content": "Hi World."},
     ]
 
 
@@ -183,9 +183,9 @@ def test_chat_thinking_can_be_turned_on(monkeypatch):
 
 
 def test_role_name_is_shown_once_when_the_model_writes_it_too():
-    _, screen, _, _ = chat_with(reply("Coordinator: Hello", " Dana."), lines=["Hi"])
+    _, screen, _, _ = chat_with(reply("Coordinator: Hello", " World."), lines=["Hi"])
 
-    assert "Coordinator: Hello Dana." in screen
+    assert "Coordinator: Hello World." in screen
     assert "Coordinator: Coordinator:" not in screen
 
 

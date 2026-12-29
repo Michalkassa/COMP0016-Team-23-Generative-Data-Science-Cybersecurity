@@ -132,15 +132,15 @@ def test_model_gets_the_role_system_prompt_then_the_message(clock):
 
 
 def test_conversation_is_kept_between_messages(clock):
-    model = FakeStreamModel(clock, reply("Hello", " Dana."), reply("Yes."))
+    model = FakeStreamModel(clock, reply("Hello", " World."), reply("Yes."))
     session = ChatSession(model=model, clock=clock)
 
-    list(session.send("I'm Dana."))
+    list(session.send("I'm World."))
     list(session.send("Do you remember me?"))
 
     assert model.calls[1][1:] == [
-        {"role": "user", "content": "I'm Dana."},
-        {"role": "assistant", "content": "Hello Dana."},
+        {"role": "user", "content": "I'm World."},
+        {"role": "assistant", "content": "Hello World."},
         {"role": "user", "content": "Do you remember me?"},
     ]
 
@@ -224,22 +224,22 @@ def shown(events: list[ChatEvent]) -> str:
 
 
 def test_role_name_the_model_starts_with_is_not_passed_on(clock):
-    model = FakeStreamModel(clock, reply("Coordinator: Hello", " Dana."))
+    model = FakeStreamModel(clock, reply("Coordinator: Hello", " World."))
     session = ChatSession(model=model, clock=clock)
 
     events = list(session.send("Hello"))
 
-    assert shown(events) == "Hello Dana."
-    assert events[-1].text == "Hello Dana."
+    assert shown(events) == "Hello World."
+    assert events[-1].text == "Hello World."
 
 
 def test_role_name_split_over_several_pieces_is_taken_off(clock):
-    model = FakeStreamModel(clock, reply("Coord", "inator", ":", " Hello", " Dana."))
+    model = FakeStreamModel(clock, reply("Coord", "inator", ":", " Hello", " World."))
     session = ChatSession(model=model, clock=clock)
 
     events = list(session.send("Hello"))
 
-    assert shown(events) == "Hello Dana."
+    assert shown(events) == "Hello World."
 
 
 def test_role_name_after_leading_blank_lines_is_taken_off(clock):
@@ -284,9 +284,9 @@ def test_role_name_later_in_the_reply_is_kept(clock):
 
 
 def test_remembered_reply_keeps_the_role_name_the_model_wrote(clock):
-    model = FakeStreamModel(clock, reply("Coordinator: Hello", " Dana."))
+    model = FakeStreamModel(clock, reply("Coordinator: Hello", " World."))
     session = ChatSession(model=model, clock=clock)
 
     list(session.send("Hello"))
 
-    assert session.history[-1] == {"role": "assistant", "content": "Coordinator: Hello Dana."}
+    assert session.history[-1] == {"role": "assistant", "content": "Coordinator: Hello World."}
