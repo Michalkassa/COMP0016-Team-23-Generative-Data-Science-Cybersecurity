@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meta-Statistician</title>
+<style>
+  :root {
+    --bg: #e9edf0;
+    --panel: #ffffff;
+    --line: #d9dfe4;
+    --ink: #17232b;
+    --muted: #5f6d77;
+    --accent: #15535e;
+    --accent-ink: #ffffff;
+    --error: #a3261f;
+    --error-bg: #fbeceb;
+    --working: #8a5a00;
+    --working-bg: #fdf0d5;
+    --role-coordinator: #15535e;
+    --role-data_analyst: #5a3d8a;
+    --role-experimenter: #2f6b3a;
+    --role-reviewer: #8a4b14;
+    --role-interpreter: #8c2440;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+  }
+  .logo {
+    width: 30px; height: 30px; border-radius: 7px;
+    display: grid; place-items: center;
+    background: var(--accent); color: var(--accent-ink); font-weight: 700;
+  }
+  h1 { font-size: 20px; margin: 0; }
+  .tags {
+    margin-left: auto;
+    font: 12px/1 ui-monospace, Menlo, monospace;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  button {
+    font: inherit;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--ink);
+    padding: 6px 12px;
+    cursor: pointer;
+  }
+  button:disabled { opacity: .5; cursor: default; }
+  main {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 16px;
+    padding: 16px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    min-height: 0;
+  }
+  #chat { display: flex; flex-direction: column; }
+  #messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .hint { color: var(--muted); margin: auto; text-align: center; max-width: 34em; }
+  .message { display: flex; gap: 10px; max-width: 80%; }
+  .message.user { align-self: flex-end; flex-direction: row-reverse; }
+  .badge {
+    flex: none;
+    width: 30px; height: 30px; border-radius: 7px;
+    display: grid; place-items: center;
+    font-size: 12px; font-weight: 700; color: #fff;
+  }
+  .user .badge { background: var(--ink); }
+  .who { font-weight: 600; font-size: 14px; }
+  .user .who { text-align: right; }
+  .text { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .user .text {
+    background: var(--accent); color: var(--accent-ink);
+    padding: 8px 12px; border-radius: 10px 2px 10px 10px;
+  }
+  .stats { color: var(--muted); font-size: 12px; margin-top: 4px; }
+  .error .text {
+    color: var(--error); background: var(--error-bg);
+    padding: 8px 12px; border-radius: 8px;
+  }
+  .dots span {
+    display: inline-block; width: 7px; height: 7px; margin-right: 4px;
+    border-radius: 50%; background: var(--muted);
+    animation: blink 1.2s infinite ease-in-out;
+  }
+  .dots span:nth-child(2) { animation-delay: .2s; }
+  .dots span:nth-child(3) { animation-delay: .4s; }
+  @keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+  .waiting-for { color: var(--muted); font-size: 13px; margin-left: 6px; }
+  form {
+    display: flex; gap: 10px;
+    padding: 12px; border-top: 1px solid var(--line);
+  }
+  textarea {
+    flex: 1; resize: none;
+    font: inherit; color: inherit;
+    border: 1px solid var(--line); border-radius: 8px;
+    padding: 8px 12px; height: 42px; max-height: 160px;
+  }
+  #send { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  aside { padding: 16px; overflow-y: auto; }
+  aside h2 {
+    font: 12px/1 ui-monospace, Menlo, monospace;
+    letter-spacing: .06em; text-transform: uppercase;
+    color: var(--muted); margin: 4px 0 14px;
+  }
+  .role { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
+  .role .name { flex: 1; font-weight: 500; }
+  .status {
+    font-size: 12px; padding: 1px 8px; border-radius: 999px;
+    background: var(--bg); color: var(--muted);
+  }
+  .status.working { background: var(--working-bg); color: var(--working); }
+  .note { color: var(--muted); font-size: 13px; margin-top: 18px; }
+  @media (max-width: 760px) {
+    main { grid-template-columns: 1fr; }
+    aside { display: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" aria-hidden="true">M</div>
+  <h1>Meta-Statistician</h1>
+  <span class="tags">Prototype · local model</span>
+  <button id="new-chat" type="button">New chat</button>
+</header>
+
+<main>
+  <section id="chat" class="card" aria-label="Chat">
+    <div id="messages" aria-live="polite">
+      <p class="hint" id="hint">Ask a modelling question to start.</p>
+    </div>
+    <form id="composer">
+      <label for="input" hidden>Your message</label>
+      <textarea id="input" placeholder="Ask a modelling question…" maxlength="4000" required></textarea>
+      <button id="send" type="submit">Send</button>
+    </form>
+  </section>
+
+  <aside class="card" aria-label="Agent team">
+    <h2>Agent team</h2>
+    <div id="team"></div>
+    <p class="note">Only the <span id="chat-role">Coordinator</span> answers in this prototype.
+      Hand-offs, the shared experiment record and approvals come later.</p>
+  </aside>
+</main>
+
+<script>
+"use strict";
+
+const messages = document.getElementById("messages");
+const form = document.getElementById("composer");
+const input = document.getElementById("input");
+const sendButton = document.getElementById("send");
+const newChatButton = document.getElementById("new-chat");
+
+let chat = { role: "coordinator", label: "Coordinator", team: [] };
+
+function initials(label) {
+  const words = label.split(" ");
+  return words.length > 1 ? words[0][0] + words[1][0] : label.slice(0, 2);
+}
+
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;  // always text, never HTML
+  return node;
+}
+
+function showTeam() {
+  const team = document.getElementById("team");
+  team.replaceChildren();
+  for (const member of chat.team) {
+    const row = element("div", "role");
+    const badge = element("div", "badge", initials(member.label));
+    badge.style.background = `var(--role-${member.role})`;
+    const status = element("span", "status", "Idle");
+    status.id = `status-${member.role}`;
+    row.append(badge, element("span", "name", member.label), status);
+    team.append(row);
+  }
+  document.getElementById("chat-role").textContent = chat.label;
+}
+
+function setWorking(working) {
+  const status = document.getElementById(`status-${chat.role}`);
+  if (status) {
+    status.textContent = working ? "Working" : "Idle";
+    status.classList.toggle("working", working);
+  }
+  input.disabled = working;
+  sendButton.disabled = working;
+  newChatButton.disabled = working;
+  if (!working) input.focus();
+}
+
+function addMessage(kind, label, role) {
+  document.getElementById("hint")?.remove();
+  const message = element("div", `message ${kind}`);
+  const badge = element("div", "badge", kind === "user" ? "You" : initials(label));
+  if (role) badge.style.background = `var(--role-${role})`;
+  const body = element("div", "body");
+  body.append(element("div", "who", label), element("div", "text"));
+  message.append(badge, body);
+  messages.append(message);
+  scrollDown();
+  return message;
+}
+
+function scrollDown() {
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function showWaiting(message) {
+  const text = message.querySelector(".text");
+  const dots = element("span", "dots");
+  dots.append(element("span"), element("span"), element("span"));
+  text.replaceChildren(dots, element("span", "waiting-for", `${chat.label} is thinking…`));
+}
+
+function showError(message, text) {
+  message.classList.add("error");
+  message.querySelector(".text").textContent = text;
+}
+
+function statsLine(done) {
+  const parts = [];
+  if (done.seconds !== null) parts.push(`${done.seconds.toFixed(1)} s`);
+  if (done.first_word_seconds !== null) {
+    parts.push(`first word after ${done.first_word_seconds.toFixed(1)} s`);
+  }
+  if (done.reply_tokens !== null) parts.push(`${done.reply_tokens} tokens out`);
+  if (done.prompt_tokens !== null) parts.push(`${done.prompt_tokens} in`);
+  return parts.join(" · ");
+}
+
+// Reads the server-sent events of a fetch() response and calls onEvent for each.
+async function readEvents(response, onEvent) {
+  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+  let buffer = "";
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) return;
+    buffer += value;
+    let end;
+    while ((end = buffer.indexOf("\n\n")) !== -1) {
+      const block = buffer.slice(0, end);
+      buffer = buffer.slice(end + 2);
+      const data = block.split("\n").find((line) => line.startsWith("data: "));
+      if (data) onEvent(JSON.parse(data.slice(6)));
+    }
+  }
+}
+
+async function problem(response) {
+  try {
+    const body = await response.json();
+    if (typeof body.detail === "string") return body.detail;
+    return body.detail?.[0]?.msg ?? response.statusText;
+  } catch {
+    return response.statusText;
+  }
+}
+
+async function send(text) {
+  addMessage("user", "You").querySelector(".text").textContent = text;
+  const reply = addMessage("agent", chat.label, chat.role);
+  const replyText = reply.querySelector(".text");
+  showWaiting(reply);
+  setWorking(true);
+  let started = false;
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: text }),
+    });
+    if (!response.ok) {
+      showError(reply, `Couldn't send the message: ${await problem(response)}`);
+      return;
+    }
+    await readEvents(response, (event) => {
+      if (event.kind === "text") {
+        if (!started) replyText.textContent = "";
+        started = true;
+        replyText.textContent += event.text;
+      } else if (event.kind === "done") {
+        if (!started) replyText.textContent = event.text || "(no answer)";
+        reply.querySelector(".body").append(element("div", "stats", statsLine(event)));
+      } else if (event.kind === "error") {
+        showError(reply, `Couldn't get a reply: ${event.text}`);
+      }
+      scrollDown();
+    });
+  } catch (error) {
+    showError(reply, `Lost the connection to the chat server: ${error.message}`);
+  } finally {
+    setWorking(false);
+  }
+}
+
+async function newChat() {
+  const response = await fetch("/api/reset", { method: "POST" });
+  if (!response.ok) return;
+  messages.replaceChildren(element("p", "hint", "Ask a modelling question to start."));
+  messages.lastChild.id = "hint";
+}
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const text = input.value.trim();
+  if (!text || sendButton.disabled) return;
+  input.value = "";
+  send(text);
+});
+
+input.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    form.requestSubmit();
+  }
+});
+
+newChatButton.addEventListener("click", newChat);
+
+async function start() {
+  chat = await (await fetch("/api/chat")).json();
+  showTeam();
+  input.placeholder = `Ask the ${chat.label} a modelling question…`;
+  await newChat();  // reloading the page starts a new conversation
+  input.focus();
+}
+
+start();
+</script>
+</body>
+</html>
